@@ -1,0 +1,904 @@
+import React, { useState, useEffect, useMemo } from 'react';
+import { ArrowUpRight, Copy, Check, X } from 'lucide-react';
+
+// Данные маршрута по дням (без блока чек-листа брони)
+const DAYS_DATA = [
+  {
+    id: '30-dec',
+    shortLabel: '30 дек (Ср)',
+    fullDate: '30 декабря, среда',
+    route: 'Дортмунд → Амстердам (через Эссен)',
+    subtitle: 'Опциональный заезд в Эссен (~35 минут от Дортмунда)',
+    locations: [
+      {
+        id: 'zollverein',
+        order: 1,
+        title: 'Шахта Цольферайн (Zeche Zollverein)',
+        city: 'Эссен',
+        optional: true,
+        timeHint: 'По пути',
+        image: 'https://images.unsplash.com/photo-1589307004173-3c95204d00ee?auto=format&fit=crop&w=900&q=80',
+        what: 'Монументальный индустриальный комплекс угольной шахты эпохи Баухаус и объект Всемирного наследия ЮНЕСКО.',
+        why: 'Выглядит как декорации к футуристическому фильму — гигантские ржавые конструкции, красные башни и огромный оранжевый эскалатор. Зимой здесь часто заливают каток вдоль коксовых печей.',
+        links: [
+          { type: 'site', label: 'Сайт', url: 'https://www.zollverein.de/' },
+          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJiZ9p4O7nuEcRGmxbuL9Y9Xg' },
+          { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/zechezollverein/' }
+        ]
+      },
+      {
+        id: 'red-dot',
+        order: 2,
+        title: 'Red Dot Design Museum',
+        city: 'Эссен',
+        optional: true,
+        timeHint: '11:00 – 18:00',
+        image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=900&q=80',
+        what: 'Крупнейший в мире музей современного промышленного дизайна в бывшей котельной шахты Цольферайн (реконструкция Нормана Фостера).',
+        why: 'Около 2000 лучших гаджетов, мебели, транспорта и предметов быта со всего мира — и почти всё можно трогать руками! Открыт 30 декабря с 11:00 до 18:00.',
+        links: [
+          { type: 'site', label: 'Сайт', url: 'https://www.red-dot-design-museum.de/' },
+          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJiZ9p4O7nuEcR4kf3P0UR3MA' },
+          { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/reddotdesignmuseum/' }
+        ]
+      }
+    ]
+  },
+  {
+    id: '31-dec',
+    shortLabel: '31 дек (Чт)',
+    fullDate: '31 декабря, четверг',
+    route: 'Амстердам',
+    subtitle: 'Предновогодний променад, огни каналов и встреча Нового года',
+    locations: [
+      {
+        id: 'jordaan-9-streets',
+        order: 3,
+        title: '«9 улочек» (De Negen Straatjes) и район Йордан',
+        city: 'Амстердам',
+        optional: false,
+        timeHint: 'Днём',
+        image: 'https://images.unsplash.com/photo-1534351590666-13e3e96b5017?auto=format&fit=crop&w=900&q=80',
+        what: 'Самые открыточные кварталы в поясе каналов с узкими мостиками, винтажными лавками, концепт-сторами и уютными кафе.',
+        why: 'Идеально для предновогоднего бранча и неспешного променада. Обязательно попробовать oliebollen — традиционные новогодние голландские пончики с сахарной пудрой из уличных киосков.',
+        links: [
+          { type: 'site', label: 'Гид по 9 улочкам', url: 'http://www.de9straatjes.nl/' },
+          { type: 'map', label: 'Карта: 9 улочек', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJE2ABp8MJxkcRLPM1iYnuoIA' },
+          { type: 'map', label: 'Карта: Йордан', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJf-GU6NoJxkcRHOqk5aT6MoY' },
+          { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/de9straatjes/' }
+        ]
+      },
+      {
+        id: 'light-festival',
+        order: 4,
+        title: 'Amsterdam Light Festival (Фестиваль света)',
+        city: 'Амстердам',
+        optional: false,
+        timeHint: '16:30 – 21:00',
+        image: 'https://images.unsplash.com/photo-1512470876302-972faa2aa9a4?auto=format&fit=crop&w=900&q=80',
+        what: 'Ежегодный фестиваль световых арт-инсталляций современных художников вдоль каналов и на воде (маршрут ~4,5 км).',
+        why: 'Город превращается в ночную галерею под открытым небом. Можно пройти пешком по набережным или взять тёплый кораблик. Важно: 31 декабря работает с 16:30 только до 21:00!',
+        links: [
+          { type: 'site', label: 'Сайт и маршрут', url: 'https://amsterdamlightfestival.com/' },
+          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJgWwiUlUJxkcRtKLZPO92VRI' },
+          { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/amsterdamlightfestival/' }
+        ]
+      },
+      {
+        id: 'museumplein-nye',
+        order: 5,
+        title: 'Встреча Нового года на Museumplein',
+        city: 'Амстердам',
+        optional: false,
+        timeHint: 'К 22:30 – 00:00',
+        image: 'https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=900&q=80',
+        what: 'Главная новогодняя площадь Амстердама перед Рейксмюсеумом со свето-лазерным и пиротехническим шоу Electric Fireworks.',
+        why: 'В Нидерландах запрещены частные фейерверки, поэтому весь город собирается здесь ради масштабного шоу с обратным отсчётом и музыкой (приходить лучше к 22:30–23:00).',
+        links: [
+          { type: 'site', label: 'Сайт', url: 'https://www.museumplein.nl/' },
+          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ8fHAr5oJxkcRYbV0gKUKxfk' }
+        ]
+      }
+    ]
+  },
+  {
+    id: '01-jan',
+    shortLabel: '1 янв (Пт)',
+    fullDate: '1 января, пятница',
+    route: 'Амстердам',
+    subtitle: 'Современное искусство, паром через реку Эй и стрит-арт на севере',
+    locations: [
+      {
+        id: 'stedelijk-kusama',
+        order: 6,
+        title: 'Музей Стеделейк: ретроспектива Яёи Кусамы',
+        city: 'Амстердам',
+        optional: false,
+        timeHint: '10:00 – 18:00',
+        image: 'https://images.unsplash.com/photo-1577083552431-6e5fd01988ec?auto=format&fit=crop&w=900&q=80',
+        what: 'Главный музей современного искусства и дизайна в Амстердаме («здание-ванна» на Музейной площади).',
+        why: 'Грандиозная ретроспектива Яёи Кусамы — 70 лет творчества, легендарные зеркальные комнаты бесконечности, скульптуры в горошек и новые инсталляции. Открыт 1 января с 10:00 до 18:00.',
+        links: [
+          { type: 'site', label: 'Сайт выставки', url: 'https://www.stedelijk.nl/en/exhibitions/yayoi-kusama-en' },
+          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJKzDpZ-UJxkcR6tvKHK2aPOw' },
+          { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/stedelijkmuseum/' }
+        ]
+      },
+      {
+        id: 'ndsm-straat',
+        order: 7,
+        title: 'Паром в район NDSM и музей стрит-арта STRAAT',
+        city: 'Амстердам',
+        optional: false,
+        timeHint: '10:00 – 17:00',
+        image: 'https://images.unsplash.com/photo-1561059488-916d69792237?auto=format&fit=crop&w=900&q=80',
+        what: 'Бывшая судоверфь на северном берегу реки Эй (бесплатный паром от Central Station идёт 15 мин) и гигантский музей уличного искусства в ангаре 8000 м².',
+        why: 'Контраст с открыточным центром: индустриальные краны, граффити-кварталы, модные бары у воды и больше 180 монументальных муралов внутри STRAAT (1 января открыт с 10:00 до 17:00).',
+        links: [
+          { type: 'site', label: 'Сайт STRAAT', url: 'https://straatmuseum.com/' },
+          { type: 'site', label: 'Сайт NDSM', url: 'http://www.ndsm.nl/' },
+          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJWyBBSNQJxkcRg0yZycbgw-k' },
+          { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/straatmuseum/' }
+        ]
+      },
+      {
+        id: 'eye-film',
+        order: 8,
+        title: 'Музей кино Eye (Eye Filmmuseum)',
+        city: 'Амстердам',
+        optional: false,
+        timeHint: 'Вечер',
+        image: 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=80',
+        what: 'Футуристическое белое здание на набережной Северного Амстердама, похожее на космический корабль, посвящённое кинематографу.',
+        why: 'Интерактивная экспозиция об истории кино в подвале, временные выставки и супер-видовой ресторан-бар с панорамными окнами на воду.',
+        links: [
+          { type: 'site', label: 'Сайт', url: 'https://www.eyefilm.nl/en' },
+          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ2eGVTbQJxkcRuT5BhGHEIrM' },
+          { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/eyefilmmuseum/' }
+        ]
+      }
+    ]
+  },
+  {
+    id: '02-jan',
+    shortLabel: '2 янв (Сб)',
+    fullDate: '2 января, суббота',
+    route: 'Амстердам → Роттердам → Брюгге',
+    subtitle: 'Смелая архитектура Голландии днём и сказочный Брюгге вечером',
+    locations: [
+      {
+        id: 'voorlinden-depot',
+        order: 9,
+        title: 'Выбор арт-остановки: Museum Voorlinden или Depot Boijmans',
+        city: 'Вассенар / Роттердам',
+        optional: false,
+        timeHint: 'Утро / День',
+        image: 'https://images.unsplash.com/photo-1635805737707-575885ab0820?auto=format&fit=crop&w=900&q=80',
+        what: 'Два главных архитектурно-художественных хита Голландии по пути на юг: павильон в дюнах Voorlinden (бассейн Леандро Эрлиха) или зеркальная чаша фондохранилища Depot Boijmans в Роттердаме.',
+        why: 'Оба места невероятно фотогеничны. Если едем сразу в центр Роттердама — удобнее Depot с зеркальным атриумом, парящими лестницами и смотровой на крыше.',
+        links: [
+          { type: 'site', label: 'Voorlinden', url: 'http://www.voorlinden.nl/' },
+          { type: 'map', label: 'Карта Voorlinden', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJEdU4eNG5xUcR73LfUY3FVcY' },
+          { type: 'site', label: 'Depot Boijmans', url: 'https://www.boijmans.nl/depot' },
+          { type: 'map', label: 'Карта Depot', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJO92km581xEcRVv_uxle7wow' },
+          { type: 'insta', label: 'Insta Depot', url: 'https://www.instagram.com/boijmans/' }
+        ]
+      },
+      {
+        id: 'rotterdam-markthal',
+        order: 10,
+        title: 'Роттердам: Markthal и Кубические дома',
+        city: 'Роттердам',
+        optional: false,
+        timeHint: 'Обед',
+        image: 'https://images.unsplash.com/photo-1559666126-84f389727b9a?auto=format&fit=crop&w=900&q=80',
+        what: 'Два соседствующих архитектурных символа ультрасовременного Роттердама.',
+        why: 'Markthal — гигантская жилая арка с гастрорынком под самым большим в мире потолочным панно «Рог изобилия» (идеально для обеда!). Через дорогу — жёлтые Кубические дома, поставленные на угол под 45°.',
+        links: [
+          { type: 'site', label: 'Кубические дома', url: 'https://kubuswoning.nl/' },
+          { type: 'map', label: 'Карта: Markthal', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJf27if1wzxEcRw_fCZOEpock' },
+          { type: 'map', label: 'Карта: Кубы', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJme9_VUMzxEcRvqXxlJ200FY' },
+          { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/markthalrotterdam/' }
+        ]
+      },
+      {
+        id: 'bruges-evening',
+        order: 11,
+        title: 'Вечерний Брюгге: Рождественская ярмарка и Winter Glow',
+        city: 'Брюгге',
+        optional: false,
+        timeHint: 'Вечер (до 23:30)',
+        image: 'https://images.unsplash.com/photo-1543783207-ec64e4d95325?auto=format&fit=crop&w=900&q=80',
+        what: 'Средневековый фламандский город-сказка с каналами, пряничными домиками и праздничной иллюминацией.',
+        why: 'Рождественские рынки на площади Маркт и Simon Stevinplein работают до 3 января включительно (в субботу до 23:30)! Успеваем застать глинтвейн, бельгийские вафли и вечернюю подсветку.',
+        links: [
+          { type: 'site', label: 'Winter Glow', url: 'https://www.visitbruges.be/en/winter-glow/christmas-markets' },
+          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJDUIewdBQw0cR902DyFrzoho' },
+          { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/visitbruges/' }
+        ]
+      }
+    ]
+  },
+  {
+    id: '03-jan',
+    shortLabel: '3 янв (Вс)',
+    fullDate: '3 января, воскресенье',
+    route: 'Брюгге → (Гент / Ахен) → Кёльн',
+    subtitle: 'Утренние каналы без толп, дорога в Германию и шоколадный фонтан',
+    locations: [
+      {
+        id: 'bruges-morning',
+        order: 12,
+        title: 'Утренний Брюгге: Маркт, Бург, каналы и Бегинаж',
+        city: 'Брюгге',
+        optional: false,
+        timeHint: 'Выезд ~09:00',
+        image: 'https://images.unsplash.com/photo-1491557345352-5929e343eb89?auto=format&fit=crop&w=900&q=80',
+        what: 'Классический утренний маршрут по историческому центру Брюгге до прибытия туристических автобусов.',
+        why: 'Пройтись от рыночной площади Маркт с башней Белфорт к площади Бург, заглянуть на набережную Розенхудскай и в тихий Бегинаж (дворик с белыми домиками XIII века). Выезд около 9:00.',
+        links: [
+          { type: 'map', label: 'Карта: Маркт', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ3X8JDNBQw0cRboJw-O2qc6o' },
+          { type: 'map', label: 'Карта: Бург', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJjSnBjM9Qw0cRFEWgrLOGujM' },
+          { type: 'map', label: 'Карта: Бегинаж', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJH7XA2txQw0cRK-buBeYdJl8' }
+        ]
+      },
+      {
+        id: 'ghent-aachen',
+        order: 13,
+        title: 'Пит-стоп по дороге: Гент или Ахен',
+        city: 'Гент / Ахен',
+        optional: true,
+        timeHint: 'Если выедем раньше',
+        image: 'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=900&q=80',
+        what: 'Короткая остановка на кофе и прогулку (если выедем из Брюгге раньше 9:00 и ненадолго).',
+        why: 'В Генте (40 мин от Брюгге) — набережная Граслей и графский замок в центре; в Ахене (на границе с Германией) — древний собор Карла Великого и знаменитые пряники Aachener Printen.',
+        links: [
+          { type: 'site', label: 'Сайт Гента', url: 'http://www.gent.be/' },
+          { type: 'map', label: 'Карта: Гент', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJrUOUM-Fww0cRQFFNL6uZAAQ' },
+          { type: 'site', label: 'Сайт Ахена', url: 'http://www.aachen.de/' },
+          { type: 'map', label: 'Карта: Ахен', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJHRmKsHyZwEcRT0QOC64Oo2M' }
+        ]
+      },
+      {
+        id: 'cologne-chocolate',
+        order: 14,
+        title: 'Музей шоколада в Кёльне (Schokoladenmuseum)',
+        city: 'Кёльн',
+        optional: false,
+        timeHint: 'К 15:30 (до 18:00)',
+        image: 'https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=900&q=80',
+        what: 'Интерактивный музей на полуострове на Рейне, построенный в форме корабля.',
+        why: 'Настоящая мини-фабрика шоколада Lindt за стеклом, тропическая оранжерея с какао-деревьями и трёхметровый золотой шоколадный фонтан с вафлями. Работает до 18:00 — лучше быть к 15:30.',
+        links: [
+          { type: 'site', label: 'Сайт музея', url: 'https://www.schokoladenmuseum.de/en/' },
+          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJMQAB7LQlv0cRtfDva5AogLU' },
+          { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/schokoladenmuseum_koeln/' }
+        ]
+      }
+    ]
+  },
+  {
+    id: '04-jan',
+    shortLabel: '4 янв (Пн)',
+    fullDate: '4 января, понедельник',
+    route: 'Кёльн',
+    subtitle: 'Готика, современная архитектура и самые живые кварталы города',
+    locations: [
+      {
+        id: 'cologne-cathedral',
+        order: 15,
+        title: 'Кёльнский собор (Kölner Dom)',
+        city: 'Кёльн',
+        optional: false,
+        timeHint: 'Утро (€12)',
+        image: 'https://images.unsplash.com/photo-1515488764276-beab7607c1e6?auto=format&fit=crop&w=900&q=80',
+        what: 'Грандиозный готический собор высотой 157 метров, который строили больше 600 лет.',
+        why: 'Внутри поражают масштаб сводов, витражи (включая пиксельный витраж Герхарда Рихтера) и золотой ларец волхвов. Можно подняться на южную башню (533 ступени) за панорамой города (€12).',
+        links: [
+          { type: 'site', label: 'Сайт', url: 'https://www.koelner-dom.de/' },
+          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJLz2cNqUlv0cRxqnjljiR7Ck' },
+          { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/koelnerdom_official/' }
+        ]
+      },
+      {
+        id: 'hohenzollern-bridge',
+        order: 16,
+        title: 'Мост Гогенцоллернов (Hohenzollernbrücke)',
+        city: 'Кёльн',
+        optional: false,
+        timeHint: 'Днём / Закат',
+        image: 'https://images.unsplash.com/photo-1565426873118-a17ed65d74b9?auto=format&fit=crop&w=900&q=80',
+        what: 'Знаменитый арочный мост через Рейн прямо за собором, увешанный сотнями тысяч замочков.',
+        why: 'С противоположного берега (район Дойц) открывается самый классический открыточный ракурс на мост и шпили Кёльнского собора, особенно на закате.',
+        links: [
+          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJBYVbfEhov0cR8QZkCAwSP6s' }
+        ]
+      },
+      {
+        id: 'kolumba-museum',
+        order: 17,
+        title: 'Музей Колумба (Kolumba)',
+        city: 'Кёльн',
+        optional: false,
+        timeHint: '12:00 – 17:00',
+        image: 'https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=900&q=80',
+        what: 'Художественный музей архиепархии Кёльна, спроектированный швейцарским архитектором Петером Цумтором.',
+        why: 'Архитектурный шедевр: здание из серого кирпича встроено в руины готической церкви. Внутри — тишина, игра света и диалог средневековых икон и современного искусства (по понедельникам открыт с 12:00 до 17:00).',
+        links: [
+          { type: 'site', label: 'Сайт', url: 'http://www.kolumba.de/' },
+          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJlYtXVK4lv0cRNgWmALxVvkc' },
+          { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/kolumbakoeln/' }
+        ]
+      },
+      {
+        id: 'belgisches-ehrenfeld',
+        order: 18,
+        title: 'Бельгийский квартал и Эренфельд',
+        city: 'Кёльн',
+        optional: false,
+        timeHint: 'Вечер',
+        image: 'https://images.unsplash.com/photo-1514924013411-cbf25faa35bb?auto=format&fit=crop&w=900&q=80',
+        what: 'Два самых живых и нетуристических района Кёльна.',
+        why: 'В Бельгийском квартале (вокруг Brüsseler Platz) — дизайнерские шоурумы, спешелти-кофейни и винные бары. В Эренфельде — бывшие фабрики, мощный стрит-арт, винтаж и ужин с кёльшем.',
+        links: [
+          { type: 'map', label: 'Бельгийский квартал', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJdxtQNwQlv0cRfJAU0LGasGQ' },
+          { type: 'map', label: 'Эренфельд', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJK9SDMK46v0cRtjCXyHdW5nQ' }
+        ]
+      }
+    ]
+  },
+  {
+    id: '05-jan',
+    shortLabel: '5 янв (Вт)',
+    fullDate: '5 января, вторник',
+    route: 'Кёльн → Аэропорт ✈️',
+    subtitle: 'Прощальная прогулка вдоль Рейна и вылет домой',
+    locations: [
+      {
+        id: 'cologne-altstadt',
+        order: 19,
+        title: 'Старый город Кёльна (Altstadt) → Аэропорт ✈️',
+        city: 'Кёльн',
+        optional: false,
+        timeHint: 'До вылета',
+        image: 'https://images.unsplash.com/photo-1584974292709-5c2f0619971b?auto=format&fit=crop&w=900&q=80',
+        what: 'Исторический центр вдоль набережной Рейна с разноцветными узкими домиками на площади Фишмаркт и старинными пивными (Brauhaus).',
+        why: 'Спокойная финальная прогулка, покупка сувениров (одеколона 4711 или горчицы), бокал свежего кёльша на дорожку — и выезд в аэропорт.',
+        links: [
+          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJXyVykKUlv0cRcNctSvxgJwU' }
+        ]
+      }
+    ]
+  }
+];
+
+const REACTION_TYPES = [
+  { key: 'love', emoji: '🔥', label: 'Круто, хочу' },
+  { key: 'maybe', emoji: '🤔', label: 'Под вопросом' }
+];
+
+const LINK_TYPE_LABEL = { site: 'Web', map: 'Map', insta: 'IG' };
+
+const pad = (n) => String(n).padStart(2, '0');
+
+// Глобальные стили: шрифт, фон, скрытый скроллбар
+const GlobalStyles = () => (
+  <style>{`
+    @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+    .font-grotesk { font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .font-mono-ui { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  `}</style>
+);
+
+// Маленькая моно-метка в стиле студийных сайтов: (01) LABEL
+function Label({ children, className = '' }) {
+  return (
+    <span className={`font-mono-ui text-[11px] uppercase tracking-[0.08em] text-neutral-500 ${className}`}>
+      {children}
+    </span>
+  );
+}
+
+// Изображение без скруглений, приглушённое, оживает при наведении
+function LocationImage({ src, alt, city, order }) {
+  const [hasError, setHasError] = useState(false);
+
+  return (
+    <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-200">
+      {!hasError ? (
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          onError={() => setHasError(true)}
+          className="h-full w-full object-cover grayscale-[60%] transition duration-700 ease-out group-hover:scale-[1.03] group-hover:grayscale-0"
+        />
+      ) : (
+        <div className="flex h-full w-full flex-col justify-between bg-[#E6E4DE] p-5 transition-colors duration-500 group-hover:bg-[#DEDBD3]">
+          <Label>{pad(order)}</Label>
+          <span className="text-4xl leading-none font-light tracking-[-0.03em] text-neutral-900 sm:text-5xl">
+            {city}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function App() {
+  const [selectedDay, setSelectedDay] = useState('all');
+  const [userVotes, setUserVotes] = useState(() => {
+    try {
+      const saved = localStorage.getItem('eurotrip_2026_votes');
+      const parsed = saved ? JSON.parse(saved) : {};
+      // Миграция со старой версии: «Мастхэв» и «Точно идём» объединены в «Круто, хочу»
+      const migrated = {};
+      Object.entries(parsed).forEach(([id, v]) => {
+        const love = Boolean(v.love || v.fire);
+        const maybe = Boolean(v.maybe) && !love;
+        if (love || maybe) migrated[id] = { love, maybe };
+      });
+      return migrated;
+    } catch {
+      return {};
+    }
+  });
+  const [voterName, setVoterName] = useState(() => {
+    try {
+      return localStorage.getItem('eurotrip_2026_voter_name') || '';
+    } catch {
+      return '';
+    }
+  });
+  const [isSummaryOpen, setIsSummaryOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [copiedTitleId, setCopiedTitleId] = useState(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('eurotrip_2026_votes', JSON.stringify(userVotes));
+    } catch {
+      // Игнорируем ошибки хранилища
+    }
+  }, [userVotes]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('eurotrip_2026_voter_name', voterName);
+    } catch {
+      // Игнорируем ошибки хранилища
+    }
+  }, [voterName]);
+
+  // Закрытие модалки по Esc
+  useEffect(() => {
+    if (!isSummaryOpen) return;
+    const onKey = (e) => e.key === 'Escape' && setIsSummaryOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isSummaryOpen]);
+
+  const toggleReaction = (locationId, reactionKey) => {
+    setUserVotes((prev) => {
+      const current = prev[locationId] || {};
+      // Реакции взаимоисключающие: либо «хочу», либо «под вопросом»
+      const updatedLocation = current[reactionKey] ? {} : { [reactionKey]: true };
+      if (!updatedLocation.love && !updatedLocation.maybe) {
+        const { [locationId]: _, ...rest } = prev;
+        return rest;
+      }
+      return { ...prev, [locationId]: updatedLocation };
+    });
+  };
+
+  const resetAllVotes = () => {
+    setUserVotes({});
+  };
+
+  const allLocations = useMemo(
+    () =>
+      DAYS_DATA.flatMap((day) =>
+        day.locations.map((loc) => ({ ...loc, dayLabel: day.shortLabel, fullDate: day.fullDate }))
+      ),
+    []
+  );
+
+  const stats = useMemo(() => {
+    let loveCount = 0;
+    let maybeCount = 0;
+    let votedLocations = 0;
+    allLocations.forEach((loc) => {
+      const v = userVotes[loc.id];
+      if (v) {
+        if (v.love) loveCount++;
+        if (v.maybe) maybeCount++;
+        if (v.love || v.maybe) votedLocations++;
+      }
+    });
+    return { loveCount, maybeCount, votedLocations };
+  }, [allLocations, userVotes]);
+
+  const visibleDays = useMemo(() => {
+    return DAYS_DATA.filter((day) => selectedDay === 'all' || day.id === selectedDay);
+  }, [selectedDay]);
+
+  // Текст для чата (Telegram / WhatsApp)
+  const buildShareText = () => {
+    const header = voterName.trim()
+      ? `🚗 Мой выбор по маршруту 30.12 – 05.01 (${voterName.trim()}):`
+      : `🚗 Мой выбор по маршруту 30.12 – 05.01:`;
+
+    const loved = [];
+    const doubtful = [];
+
+    allLocations.forEach((loc) => {
+      const v = userVotes[loc.id];
+      if (!v) return;
+      const itemStr = `${loc.order}. ${loc.title} (${loc.city})`;
+      if (v.love) loved.push(itemStr);
+      else if (v.maybe) doubtful.push(itemStr);
+    });
+
+    if (loved.length === 0 && doubtful.length === 0) {
+      return `${header}\nПока не проставил(а) реакции — смотрю маршрут! 👀`;
+    }
+
+    const lines = [header, ''];
+    if (loved.length > 0) {
+      lines.push('🔥 Круто, хочу:');
+      loved.forEach((i) => lines.push(`• ${i}`));
+      lines.push('');
+    }
+    if (doubtful.length > 0) {
+      lines.push('🤔 Под вопросом:');
+      doubtful.forEach((i) => lines.push(`• ${i}`));
+      lines.push('');
+    }
+    return lines.join('\n').trim();
+  };
+
+  const copyText = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      } catch {
+        // Буфер обмена недоступен
+      }
+    }
+  };
+
+  const handleCopyTitle = async (loc) => {
+    await copyText(`${loc.title}, ${loc.city}`);
+    setCopiedTitleId(loc.id);
+    setTimeout(() => setCopiedTitleId((cur) => (cur === loc.id ? null : cur)), 1800);
+  };
+
+  const handleCopyResults = async () => {
+    await copyText(buildShareText());
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
+
+  const cities = ['Дортмунд', '(Эссен)', 'Амстердам', 'Роттердам', 'Брюгге', '(Гент / Ахен)', 'Кёльн'];
+
+  const tabClass = (active) =>
+    `shrink-0 border-b py-3 font-mono-ui text-[11px] uppercase tracking-[0.08em] transition-colors ${
+      active
+        ? 'border-neutral-900 text-neutral-900'
+        : 'border-transparent text-neutral-400 hover:text-neutral-900'
+    }`;
+
+  return (
+    <div className="font-grotesk min-h-screen bg-[#F2F1ED] text-neutral-900 antialiased selection:bg-neutral-900 selection:text-[#F2F1ED]">
+      <GlobalStyles />
+
+      {/* Верхняя строка-меню */}
+      <div className="border-b border-neutral-900/10">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-4 sm:px-8">
+          <Label className="text-neutral-900">Eurotrip / 2026–27</Label>
+          <button
+            onClick={() => setIsSummaryOpen(true)}
+            className="font-mono-ui text-[11px] uppercase tracking-[0.08em] text-neutral-900 underline-offset-4 hover:underline"
+          >
+            Мой выбор ({pad(stats.votedLocations)})
+          </button>
+        </div>
+      </div>
+
+      {/* Шапка */}
+      <header className="mx-auto max-w-[1400px] px-5 pt-16 pb-14 sm:px-8 sm:pt-24 sm:pb-20">
+        <Label>(00) 30.12 — 05.01 · Зимний автотрип с друзьями</Label>
+        <h1 className="mt-6 max-w-5xl text-[13vw] leading-[0.9] font-medium tracking-[-0.04em] sm:text-[8.5vw] xl:text-[120px]">
+          Новогодний
+          <br />
+          евротур
+        </h1>
+
+        <div className="mt-14 grid gap-10 border-t border-neutral-900/15 pt-6 md:grid-cols-12">
+          <div className="md:col-span-7">
+            <Label>Маршрут</Label>
+            <p className="mt-3 text-lg leading-snug font-light tracking-tight sm:text-2xl">
+              {cities.map((c, i) => (
+                <span key={c}>
+                  <span className={c.startsWith('(') ? 'text-neutral-400' : ''}>{c}</span>
+                  {i < cities.length - 1 && <span className="mx-2 text-neutral-300">—</span>}
+                </span>
+              ))}
+            </p>
+          </div>
+          <div className="md:col-span-5">
+            <Label>Как голосовать</Label>
+            <p className="mt-3 text-sm leading-relaxed text-neutral-600">
+              Отмечайте места: 🔥 Круто, хочу или 🤔 Под вопросом — и отправьте свой список в общий
+              чат. Название места можно скопировать кнопкой рядом с ним.
+            </p>
+            <div className="mt-4 flex gap-6 font-mono-ui text-xs text-neutral-900">
+              <span>🔥 {pad(stats.loveCount)}</span>
+              <span>🤔 {pad(stats.maybeCount)}</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Липкая навигация по дням */}
+      <nav className="sticky top-0 z-30 border-y border-neutral-900/10 bg-[#F2F1ED]/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-5 sm:px-8">
+          <div className="no-scrollbar flex items-center gap-6 overflow-x-auto">
+            <button onClick={() => setSelectedDay('all')} className={tabClass(selectedDay === 'all')}>
+              Все ({pad(allLocations.length)})
+            </button>
+            {DAYS_DATA.map((day) => (
+              <button key={day.id} onClick={() => setSelectedDay(day.id)} className={tabClass(selectedDay === day.id)}>
+                {day.shortLabel}
+              </button>
+            ))}
+          </div>
+        </div>
+      </nav>
+
+      {/* Контент */}
+      <main className="mx-auto max-w-[1400px] px-5 sm:px-8">
+        {visibleDays.map((day) => {
+            const dayIndex = DAYS_DATA.findIndex((d) => d.id === day.id) + 1;
+            return (
+              <section key={day.id} className="grid gap-8 border-b border-neutral-900/15 py-14 md:grid-cols-12 md:py-20">
+                {/* Левая колонка: заголовок дня */}
+                <div className="md:col-span-4">
+                  <div className="md:sticky md:top-20">
+                    <Label>(Day {pad(dayIndex)})</Label>
+                    <h2 className="mt-3 text-4xl leading-none font-medium tracking-[-0.03em] sm:text-5xl">
+                      {day.fullDate.split(',')[0]}
+                    </h2>
+                    <p className="mt-1 text-lg font-light text-neutral-400">{day.fullDate.split(',')[1]?.trim()}</p>
+                    <p className="mt-6 text-sm font-medium">{day.route}</p>
+                    <p className="mt-1 max-w-xs text-sm leading-relaxed text-neutral-500">{day.subtitle}</p>
+                  </div>
+                </div>
+
+                {/* Правая колонка: локации */}
+                <div className="grid gap-x-6 gap-y-16 sm:grid-cols-2 md:col-span-8">
+                  {day.locations.map((loc) => {
+                    const vote = userVotes[loc.id] || {};
+                    const isPicked = vote.love;
+
+                    return (
+                      <article key={loc.id} className="group flex flex-col">
+                        <LocationImage src={loc.image} alt={loc.title} city={loc.city} order={loc.order} />
+
+                        {/* Метаданные под фото */}
+                        <div className="mt-3 flex items-center justify-between gap-3 border-b border-neutral-900/15 pb-3">
+                          <Label className="text-neutral-900">
+                            {pad(loc.order)} — {loc.city}
+                          </Label>
+                          <Label>
+                            {loc.optional && <span className="mr-2 text-neutral-900">[опц.]</span>}
+                            {loc.timeHint}
+                          </Label>
+                        </div>
+
+                        <div className="mt-4 flex items-start justify-between gap-3">
+                          <h3 className="flex items-start gap-2 text-xl leading-tight font-medium tracking-tight">
+                            {isPicked && <span className="mt-2 inline-block h-2 w-2 shrink-0 bg-neutral-900" />}
+                            {loc.title}
+                          </h3>
+                          <button
+                            type="button"
+                            onClick={() => handleCopyTitle(loc)}
+                            title="Скопировать название"
+                            aria-label={`Скопировать название: ${loc.title}`}
+                            className={`-mt-1 -mr-2 flex h-9 shrink-0 items-center gap-1.5 px-2 font-mono-ui text-[10px] uppercase tracking-[0.08em] transition-colors ${
+                              copiedTitleId === loc.id ? 'text-neutral-900' : 'text-neutral-400 hover:text-neutral-900'
+                            }`}
+                          >
+                            {copiedTitleId === loc.id ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                            <span className={copiedTitleId === loc.id ? '' : 'sr-only'}>Скопировано</span>
+                          </button>
+                        </div>
+
+                        <p className="mt-3 text-sm leading-relaxed text-neutral-900">{loc.what}</p>
+                        <p className="mt-2 text-sm leading-relaxed text-neutral-500">{loc.why}</p>
+
+                        {/* Ссылки */}
+                        <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5">
+                          {loc.links.map((link, idx) => (
+                            <li key={idx}>
+                              <a
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group/link inline-flex items-center gap-1 text-[13px] text-neutral-900"
+                              >
+                                <span className="font-mono-ui text-[10px] text-neutral-400 uppercase">
+                                  {LINK_TYPE_LABEL[link.type] || 'Web'}
+                                </span>
+                                <span className="underline decoration-neutral-900/25 underline-offset-4 transition group-hover/link:decoration-neutral-900">
+                                  {link.label}
+                                </span>
+                                <ArrowUpRight className="h-3 w-3 text-neutral-400 transition group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 group-hover/link:text-neutral-900" />
+                              </a>
+                            </li>
+                          ))}
+                          <li>
+                            <a
+                              href={`https://www.google.com/search?q=${encodeURIComponent(`${loc.title} ${loc.city}`)}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="group/link inline-flex items-center gap-1 text-[13px] text-neutral-900"
+                            >
+                              <span className="font-mono-ui text-[10px] text-neutral-400 uppercase">G</span>
+                              <span className="underline decoration-neutral-900/25 underline-offset-4 transition group-hover/link:decoration-neutral-900">
+                                Погуглить
+                              </span>
+                              <ArrowUpRight className="h-3 w-3 text-neutral-400 transition group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 group-hover/link:text-neutral-900" />
+                            </a>
+                          </li>
+                        </ul>
+
+                        {/* Реакции */}
+                        <div className="min-h-6 flex-1" />
+                        <div className="grid grid-cols-2 border border-neutral-900/15">
+                          {REACTION_TYPES.map((r, i) => {
+                            const isActive = Boolean(vote[r.key]);
+                            return (
+                              <button
+                                key={r.key}
+                                type="button"
+                                aria-pressed={isActive}
+                                onClick={() => toggleReaction(loc.id, r.key)}
+                                className={`flex items-center justify-center gap-1 px-1 py-2.5 text-[11px] transition-colors sm:gap-1.5 sm:px-2 sm:text-xs ${
+                                  i > 0 ? 'border-l border-neutral-900/15' : ''
+                                } ${
+                                  isActive
+                                    ? 'bg-neutral-900 text-[#F2F1ED]'
+                                    : 'text-neutral-600 hover:bg-neutral-900/5 hover:text-neutral-900'
+                                }`}
+                              >
+                                <span className={isActive ? '' : 'grayscale'}>{r.emoji}</span>
+                                <span className="truncate">{r.label}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
+      </main>
+
+      {/* Футер */}
+      <footer className="mx-auto max-w-[1400px] px-5 pt-20 pb-12 sm:px-8">
+        <Label>(Итоги)</Label>
+        <div className="mt-4 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <p className="max-w-3xl text-4xl leading-[1.05] font-medium tracking-[-0.03em] sm:text-6xl">
+            Готовы поделиться
+            <br />
+            <span className="text-neutral-400">реакциями с ребятами?</span>
+          </p>
+          <div className="flex items-center gap-3">
+            {stats.votedLocations > 0 && (
+              <button
+                onClick={resetAllVotes}
+                className="border border-neutral-900/20 px-5 py-3 font-mono-ui text-[11px] uppercase tracking-[0.08em] transition hover:border-neutral-900"
+              >
+                Сбросить
+              </button>
+            )}
+            <button
+              onClick={() => setIsSummaryOpen(true)}
+              className="bg-neutral-900 px-5 py-3 font-mono-ui text-[11px] uppercase tracking-[0.08em] text-[#F2F1ED] transition hover:bg-neutral-700"
+            >
+              Итоги для чата ({pad(stats.votedLocations)}) →
+            </button>
+          </div>
+        </div>
+        <div className="mt-20 flex justify-between border-t border-neutral-900/15 pt-4">
+          <Label>Отметки хранятся в этом браузере</Label>
+          <Label>30.12 — 05.01</Label>
+        </div>
+      </footer>
+
+      {/* Модальное окно итогов */}
+      {isSummaryOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-neutral-900/40 backdrop-blur-sm sm:items-center sm:p-6"
+          onClick={() => setIsSummaryOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="flex max-h-[90vh] w-full max-w-xl flex-col bg-[#F2F1ED] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-neutral-900/15 px-6 py-4">
+              <Label className="text-neutral-900">Мой выбор по маршруту</Label>
+              <button
+                onClick={() => setIsSummaryOpen(false)}
+                aria-label="Закрыть"
+                className="-mr-1 p-1 text-neutral-500 transition hover:text-neutral-900"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="space-y-8 overflow-y-auto px-6 py-6">
+              <div>
+                <Label>Ваше имя</Label>
+                <input
+                  type="text"
+                  value={voterName}
+                  onChange={(e) => setVoterName(e.target.value)}
+                  placeholder="Например: Саша"
+                  className="mt-2 w-full border-b border-neutral-900/20 bg-transparent py-2 text-2xl font-light tracking-tight outline-none placeholder:text-neutral-300 focus:border-neutral-900"
+                />
+              </div>
+
+              <div>
+                <div className="mb-3 flex items-center justify-between">
+                  <Label>Предпросмотр</Label>
+                  <Label>
+                    {pad(stats.votedLocations)} / {pad(allLocations.length)}
+                  </Label>
+                </div>
+                <pre className="font-grotesk border-l border-neutral-900 pl-4 text-sm leading-relaxed whitespace-pre-wrap text-neutral-800">
+                  {buildShareText()}
+                </pre>
+              </div>
+            </div>
+
+            <div className="flex items-stretch border-t border-neutral-900/15">
+              {stats.votedLocations > 0 && (
+                <button
+                  onClick={resetAllVotes}
+                  className="border-r border-neutral-900/15 px-6 py-4 font-mono-ui text-[11px] uppercase tracking-[0.08em] text-neutral-500 transition hover:text-neutral-900"
+                >
+                  Очистить
+                </button>
+              )}
+              <button
+                onClick={handleCopyResults}
+                className={`flex flex-1 items-center justify-center gap-2 px-6 py-4 font-mono-ui text-[11px] uppercase tracking-[0.08em] transition-colors ${
+                  copied ? 'bg-neutral-700 text-[#F2F1ED]' : 'bg-neutral-900 text-[#F2F1ED] hover:bg-neutral-700'
+                }`}
+              >
+                {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                {copied ? 'Скопировано — вставляй в чат' : 'Скопировать для чата'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
