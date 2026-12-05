@@ -17,7 +17,7 @@ const DAYS_DATA = [
         city: 'Эссен',
         optional: true,
         timeHint: 'По пути',
-        image: 'https://images.unsplash.com/photo-1589307004173-3c95204d00ee?auto=format&fit=crop&w=900&q=80',
+        image: 'images/zollverein.jpg',
         what: 'Монументальный индустриальный комплекс угольной шахты эпохи Баухаус и объект Всемирного наследия ЮНЕСКО.',
         why: 'Выглядит как декорации к футуристическому фильму — гигантские ржавые конструкции, красные башни и огромный оранжевый эскалатор. Зимой здесь часто заливают каток вдоль коксовых печей.',
         links: [
@@ -33,7 +33,7 @@ const DAYS_DATA = [
         city: 'Эссен',
         optional: true,
         timeHint: '11:00 – 18:00',
-        image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=900&q=80',
+        image: 'images/red-dot.jpg',
         what: 'Крупнейший в мире музей современного промышленного дизайна в бывшей котельной шахты Цольферайн (реконструкция Нормана Фостера).',
         why: 'Около 2000 лучших гаджетов, мебели, транспорта и предметов быта со всего мира — и почти всё можно трогать руками! Открыт 30 декабря с 11:00 до 18:00.',
         links: [
@@ -58,7 +58,7 @@ const DAYS_DATA = [
         city: 'Амстердам',
         optional: false,
         timeHint: 'Днём',
-        image: 'https://images.unsplash.com/photo-1534351590666-13e3e96b5017?auto=format&fit=crop&w=900&q=80',
+        image: 'images/jordaan.jpg',
         what: 'Самые открыточные кварталы в поясе каналов с узкими мостиками, винтажными лавками, концепт-сторами и уютными кафе.',
         why: 'Идеально для предновогоднего бранча и неспешного променада. Обязательно попробовать oliebollen — традиционные новогодние голландские пончики с сахарной пудрой из уличных киосков.',
         links: [
@@ -75,7 +75,7 @@ const DAYS_DATA = [
         city: 'Амстердам',
         optional: false,
         timeHint: '16:30 – 21:00',
-        image: 'https://images.unsplash.com/photo-1512470876302-972faa2aa9a4?auto=format&fit=crop&w=900&q=80',
+        image: 'images/light-festival.jpg',
         what: 'Ежегодный фестиваль световых арт-инсталляций современных художников вдоль каналов и на воде (маршрут ~4,5 км).',
         why: 'Город превращается в ночную галерею под открытым небом. Можно пройти пешком по набережным или взять тёплый кораблик. Важно: 31 декабря работает с 16:30 только до 21:00!',
         links: [
@@ -91,7 +91,7 @@ const DAYS_DATA = [
         city: 'Амстердам',
         optional: false,
         timeHint: 'К 22:30 – 00:00',
-        image: 'https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=900&q=80',
+        image: 'images/museumplein.jpg',
         what: 'Главная новогодняя площадь Амстердама перед Рейксмюсеумом со свето-лазерным и пиротехническим шоу Electric Fireworks.',
         why: 'В Нидерландах запрещены частные фейерверки, поэтому весь город собирается здесь ради масштабного шоу с обратным отсчётом и музыкой (приходить лучше к 22:30–23:00).',
         links: [
@@ -115,7 +115,7 @@ const DAYS_DATA = [
         city: 'Амстердам',
         optional: false,
         timeHint: '10:00 – 18:00',
-        image: 'https://images.unsplash.com/photo-1577083552431-6e5fd01988ec?auto=format&fit=crop&w=900&q=80',
+        image: 'images/stedelijk-kusama.jpg',
         what: 'Главный музей современного искусства и дизайна в Амстердаме («здание-ванна» на Музейной площади).',
         why: 'Грандиозная ретроспектива Яёи Кусамы — 70 лет творчества, легендарные зеркальные комнаты бесконечности, скульптуры в горошек и новые инсталляции. Открыт 1 января с 10:00 до 18:00.',
         links: [
@@ -131,7 +131,7 @@ const DAYS_DATA = [
         city: 'Амстердам',
         optional: false,
         timeHint: '10:00 – 17:00',
-        image: 'https://images.unsplash.com/photo-1561059488-916d69792237?auto=format&fit=crop&w=900&q=80',
+        image: 'images/straat.jpg',
         what: 'Бывшая судоверфь на северном берегу реки Эй (бесплатный паром от Central Station идёт 15 мин) и гигантский музей уличного искусства в ангаре 8000 м².',
         why: 'Контраст с открыточным центром: индустриальные краны, граффити-кварталы, модные бары у воды и больше 180 монументальных муралов внутри STRAAT (1 января открыт с 10:00 до 17:00).',
         links: [
@@ -148,7 +148,7 @@ const DAYS_DATA = [
         city: 'Амстердам',
         optional: false,
         timeHint: 'Вечер',
-        image: 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=80',
+        image: 'images/eye.jpg',
         what: 'Футуристическое белое здание на набережной Северного Амстердама, похожее на космический корабль, посвящённое кинематографу.',
         why: 'Интерактивная экспозиция об истории кино в подвале, временные выставки и супер-видовой ресторан-бар с панорамными окнами на воду.',
         links: [
@@ -173,7 +173,7 @@ const DAYS_DATA = [
         city: 'Вассенар / Роттердам',
         optional: false,
         timeHint: 'Утро / День',
-        image: 'https://images.unsplash.com/photo-1635805737707-575885ab0820?auto=format&fit=crop&w=900&q=80',
+        image: ['images/voorlinden.jpg', 'images/depot.jpg'],
         what: 'Два главных архитектурно-художественных хита Голландии по пути на юг: павильон в дюнах Voorlinden (бассейн Леандро Эрлиха) или зеркальная чаша фондохранилища Depot Boijmans в Роттердаме.',
         why: 'Оба места невероятно фотогеничны. Если едем сразу в центр Роттердама — удобнее Depot с зеркальным атриумом, парящими лестницами и смотровой на крыше.',
         links: [
@@ -191,7 +191,7 @@ const DAYS_DATA = [
         city: 'Роттердам',
         optional: false,
         timeHint: 'Обед',
-        image: 'https://images.unsplash.com/photo-1559666126-84f389727b9a?auto=format&fit=crop&w=900&q=80',
+        image: ['images/markthal.jpg', 'images/cubes.jpg'],
         what: 'Два соседствующих архитектурных символа ультрасовременного Роттердама.',
         why: 'Markthal — гигантская жилая арка с гастрорынком под самым большим в мире потолочным панно «Рог изобилия» (идеально для обеда!). Через дорогу — жёлтые Кубические дома, поставленные на угол под 45°.',
         links: [
@@ -208,7 +208,7 @@ const DAYS_DATA = [
         city: 'Брюгге',
         optional: false,
         timeHint: 'Вечер (до 23:30)',
-        image: 'https://images.unsplash.com/photo-1543783207-ec64e4d95325?auto=format&fit=crop&w=900&q=80',
+        image: '',
         what: 'Средневековый фламандский город-сказка с каналами, пряничными домиками и праздничной иллюминацией.',
         why: 'Рождественские рынки на площади Маркт и Simon Stevinplein работают до 3 января включительно (в субботу до 23:30)! Успеваем застать глинтвейн, бельгийские вафли и вечернюю подсветку.',
         links: [
@@ -233,7 +233,7 @@ const DAYS_DATA = [
         city: 'Брюгге',
         optional: false,
         timeHint: 'Выезд ~09:00',
-        image: 'https://images.unsplash.com/photo-1491557345352-5929e343eb89?auto=format&fit=crop&w=900&q=80',
+        image: '',
         what: 'Классический утренний маршрут по историческому центру Брюгге до прибытия туристических автобусов.',
         why: 'Пройтись от рыночной площади Маркт с башней Белфорт к площади Бург, заглянуть на набережную Розенхудскай и в тихий Бегинаж (дворик с белыми домиками XIII века). Выезд около 9:00.',
         links: [
@@ -249,7 +249,7 @@ const DAYS_DATA = [
         city: 'Гент / Ахен',
         optional: true,
         timeHint: 'Если выедем раньше',
-        image: 'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=900&q=80',
+        image: '',
         what: 'Короткая остановка на кофе и прогулку (если выедем из Брюгге раньше 9:00 и ненадолго).',
         why: 'В Генте (40 мин от Брюгге) — набережная Граслей и графский замок в центре; в Ахене (на границе с Германией) — древний собор Карла Великого и знаменитые пряники Aachener Printen.',
         links: [
@@ -266,7 +266,7 @@ const DAYS_DATA = [
         city: 'Кёльн',
         optional: false,
         timeHint: 'К 15:30 (до 18:00)',
-        image: 'https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=900&q=80',
+        image: '',
         what: 'Интерактивный музей на полуострове на Рейне, построенный в форме корабля.',
         why: 'Настоящая мини-фабрика шоколада Lindt за стеклом, тропическая оранжерея с какао-деревьями и трёхметровый золотой шоколадный фонтан с вафлями. Работает до 18:00 — лучше быть к 15:30.',
         links: [
@@ -291,7 +291,7 @@ const DAYS_DATA = [
         city: 'Кёльн',
         optional: false,
         timeHint: 'Утро (€12)',
-        image: 'https://images.unsplash.com/photo-1515488764276-beab7607c1e6?auto=format&fit=crop&w=900&q=80',
+        image: '',
         what: 'Грандиозный готический собор высотой 157 метров, который строили больше 600 лет.',
         why: 'Внутри поражают масштаб сводов, витражи (включая пиксельный витраж Герхарда Рихтера) и золотой ларец волхвов. Можно подняться на южную башню (533 ступени) за панорамой города (€12).',
         links: [
@@ -307,7 +307,7 @@ const DAYS_DATA = [
         city: 'Кёльн',
         optional: false,
         timeHint: 'Днём / Закат',
-        image: 'https://images.unsplash.com/photo-1565426873118-a17ed65d74b9?auto=format&fit=crop&w=900&q=80',
+        image: '',
         what: 'Знаменитый арочный мост через Рейн прямо за собором, увешанный сотнями тысяч замочков.',
         why: 'С противоположного берега (район Дойц) открывается самый классический открыточный ракурс на мост и шпили Кёльнского собора, особенно на закате.',
         links: [
@@ -321,7 +321,7 @@ const DAYS_DATA = [
         city: 'Кёльн',
         optional: false,
         timeHint: '12:00 – 17:00',
-        image: 'https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=900&q=80',
+        image: '',
         what: 'Художественный музей архиепархии Кёльна, спроектированный швейцарским архитектором Петером Цумтором.',
         why: 'Архитектурный шедевр: здание из серого кирпича встроено в руины готической церкви. Внутри — тишина, игра света и диалог средневековых икон и современного искусства (по понедельникам открыт с 12:00 до 17:00).',
         links: [
@@ -337,7 +337,7 @@ const DAYS_DATA = [
         city: 'Кёльн',
         optional: false,
         timeHint: 'Вечер',
-        image: 'https://images.unsplash.com/photo-1514924013411-cbf25faa35bb?auto=format&fit=crop&w=900&q=80',
+        image: '',
         what: 'Два самых живых и нетуристических района Кёльна.',
         why: 'В Бельгийском квартале (вокруг Brüsseler Platz) — дизайнерские шоурумы, спешелти-кофейни и винные бары. В Эренфельде — бывшие фабрики, мощный стрит-арт, винтаж и ужин с кёльшем.',
         links: [
@@ -361,7 +361,7 @@ const DAYS_DATA = [
         city: 'Кёльн',
         optional: false,
         timeHint: 'До вылета',
-        image: 'https://images.unsplash.com/photo-1584974292709-5c2f0619971b?auto=format&fit=crop&w=900&q=80',
+        image: '',
         what: 'Исторический центр вдоль набережной Рейна с разноцветными узкими домиками на площади Фишмаркт и старинными пивными (Brauhaus).',
         why: 'Спокойная финальная прогулка, покупка сувениров (одеколона 4711 или горчицы), бокал свежего кёльша на дорожку — и выезд в аэропорт.',
         links: [
@@ -413,20 +413,28 @@ function Label({ children, className = '' }) {
   );
 }
 
-// Изображение без скруглений, приглушённое, оживает при наведении
+// Изображение без скруглений, оживает при наведении.
+// src — путь к фото, массив из двух фото (показываются рядом) или пусто.
 function LocationImage({ src, alt, city, order }) {
-  const [hasError, setHasError] = useState(false);
+  const sources = (Array.isArray(src) ? src : [src]).filter(Boolean);
+  const [failed, setFailed] = useState({});
+  const visible = sources.filter((s) => !failed[s]);
 
   return (
     <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-200">
-      {!hasError ? (
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          onError={() => setHasError(true)}
-          className="h-full w-full object-cover grayscale-[60%] transition duration-700 ease-out group-hover:scale-[1.03] group-hover:grayscale-0"
-        />
+      {visible.length > 0 ? (
+        <div className={`grid h-full w-full gap-px ${visible.length > 1 ? 'grid-cols-2' : ''}`}>
+          {visible.map((s) => (
+            <img
+              key={s}
+              src={s}
+              alt={alt}
+              loading="lazy"
+              onError={() => setFailed((prev) => ({ ...prev, [s]: true }))}
+              className="h-full w-full object-cover grayscale-[35%] transition duration-700 ease-out group-hover:scale-[1.03] group-hover:grayscale-0"
+            />
+          ))}
+        </div>
       ) : (
         <div className="flex h-full w-full flex-col justify-between bg-[#E6E4DE] p-5 transition-colors duration-500 group-hover:bg-[#DEDBD3]">
           <Label>{pad(order)}</Label>
