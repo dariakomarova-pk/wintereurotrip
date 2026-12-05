@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { ArrowUpRight, Copy, Check, X } from 'lucide-react';
 
 // Данные маршрута по дням (без блока чек-листа брони)
@@ -379,7 +379,19 @@ const REACTION_TYPES = [
 
 const LINK_TYPE_LABEL = { site: 'Web', map: 'Map', insta: 'IG' };
 
+// URL веб-приложения Google Apps Script (заканчивается на /exec).
+// Пусто — голоса хранятся только в браузере каждого участника.
+const VOTES_API = '';
+
 const pad = (n) => String(n).padStart(2, '0');
+const normName = (s) => String(s || '').trim().toLowerCase();
+const plural = (n, [one, few, many]) => {
+  const m10 = n % 10;
+  const m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+  return many;
+};
 
 // Глобальные стили: шрифт, фон, скрытый скроллбар
 const GlobalStyles = () => (
@@ -429,6 +441,7 @@ function LocationImage({ src, alt, city, order }) {
 
 export default function App() {
   const [selectedDay, setSelectedDay] = useState('all');
+  // Мои голоса: { [locationId]: { love: true } | { maybe: true } }
   const [userVotes, setUserVotes] = useState(() => {
     try {
       const saved = localStorage.getItem('eurotrip_2026_votes');
@@ -436,9 +449,8 @@ export default function App() {
       // Миграция со старой версии: «Мастхэв» и «Точно идём» объединены в «Круто, хочу»
       const migrated = {};
       Object.entries(parsed).forEach(([id, v]) => {
-        const love = Boolean(v.love || v.fire);
-        const maybe = Boolean(v.maybe) && !love;
-        if (love || maybe) migrated[id] = { love, maybe };
+        if (v.love || v.fire) migrated[id] = { love: true };
+        else if (v.maybe) migrated[id] = { maybe: true };
       });
       return migrated;
     } catch {
@@ -452,9 +464,17 @@ export default function App() {
       return '';
     }
   });
+  // Голоса всех участников из Google Таблицы: [{ name, location, reaction }]
+  const [sharedVotes, setSharedVotes] = useState([]);
+  const [syncState, setSyncState] = useState(VOTES_API ? 'loading' : 'off');
+  const [nameDialog, setNameDialog] = useState(null); // { pending?: { locationId, reactionKey } }
+  const [nameDraft, setNameDraft] = useState('');
   const [isSummaryOpen, setIsSummaryOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [copiedTitleId, setCopiedTitleId] = useState(null);
+  const pendingRef = useRef(0);
+
+  const isShared = Boolean(VOTES_API);
 
   useEffect(() => {
     try {
@@ -472,29 +492,177 @@ export default function App() {
     }
   }, [voterName]);
 
-  // Закрытие модалки по Esc
+  // Закрытие окон по Esc
   useEffect(() => {
-    if (!isSummaryOpen) return;
-    const onKey = (e) => e.key === 'Escape' && setIsSummaryOpen(false);
+    if (!isSummaryOpen && !nameDialog) return;
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setIsSummaryOpen(false);
+      setNameDialog(null);
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isSummaryOpen]);
+  }, [isSummaryOpen, nameDialog]);
 
-  const toggleReaction = (locationId, reactionKey) => {
-    setUserVotes((prev) => {
-      const current = prev[locationId] || {};
-      // Реакции взаимоисключающие: либо «хочу», либо «под вопросом»
-      const updatedLocation = current[reactionKey] ? {} : { [reactionKey]: true };
-      if (!updatedLocation.love && !updatedLocation.maybe) {
-        const { [locationId]: _, ...rest } = prev;
-        return rest;
-      }
-      return { ...prev, [locationId]: updatedLocation };
-    });
+  // ——— Синхронизация с Google Таблицей ———
+
+  const callApi = async (params = {}) => {
+    const query = new URLSearchParams({ ...params, t: String(Date.now()) }).toString();
+    const res = await fetch(`${VOTES_API}?${query}`);
+    const data = await res.json();
+    if (!data || !data.ok || !Array.isArray(data.votes)) throw new Error('bad response');
+    return data.votes;
   };
 
-  const resetAllVotes = () => {
+  const mineFrom = (votes, name) => {
+    const key = normName(name);
+    const mine = {};
+    votes.forEach((v) => {
+      if (normName(v.name) === key) mine[v.location] = { [v.reaction]: true };
+    });
+    return mine;
+  };
+
+  const applyServer = (votes, name) => {
+    setSharedVotes(votes);
+    if (name) setUserVotes(mineFrom(votes, name));
+  };
+
+  // Отправить голос; reaction = '' снимает голос
+  const sendVote = async (name, locationId, reaction) => {
+    pendingRef.current += 1;
+    setSyncState('saving');
+    try {
+      const votes = await callApi({ action: 'vote', name, location: locationId, reaction });
+      pendingRef.current -= 1;
+      if (pendingRef.current === 0) {
+        applyServer(votes, name);
+        setSyncState('ok');
+      }
+    } catch {
+      pendingRef.current -= 1;
+      setSyncState('error');
+    }
+  };
+
+  // Если в браузере остались голоса, а в таблице под этим именем пусто — отправляем их
+  const uploadLocalIfNeeded = async (votes, name, local) => {
+    const serverMine = mineFrom(votes, name);
+    if (Object.keys(serverMine).length > 0 || Object.keys(local).length === 0) {
+      applyServer(votes, name);
+      return;
+    }
+    for (const [locationId, v] of Object.entries(local)) {
+      await sendVote(name, locationId, v.love ? 'love' : 'maybe');
+    }
+  };
+
+  const refresh = async (isFirst = false) => {
+    if (!isShared || pendingRef.current > 0) return;
+    try {
+      const votes = await callApi();
+      if (pendingRef.current > 0) return;
+      if (isFirst && voterName.trim()) {
+        await uploadLocalIfNeeded(votes, voterName.trim(), userVotes);
+      } else {
+        applyServer(votes, voterName.trim());
+      }
+      setSyncState('ok');
+    } catch {
+      setSyncState('error');
+    }
+  };
+
+  // Первая загрузка, обновление раз в 30 секунд и при возврате на вкладку
+  const refreshRef = useRef(refresh);
+  refreshRef.current = refresh;
+  useEffect(() => {
+    if (!isShared) return;
+    refreshRef.current(true);
+    const timer = setInterval(() => refreshRef.current(), 30000);
+    const onVisible = () => document.visibilityState === 'visible' && refreshRef.current();
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [isShared]);
+
+  // ——— Действия ———
+
+  const applyReaction = (name, locationId, reactionKey) => {
+    const current = userVotes[locationId] || {};
+    const nextReaction = current[reactionKey] ? '' : reactionKey;
+
+    // Реакции взаимоисключающие: либо «хочу», либо «под вопросом»
+    setUserVotes((prev) => {
+      const { [locationId]: _, ...rest } = prev;
+      return nextReaction ? { ...rest, [locationId]: { [nextReaction]: true } } : rest;
+    });
+
+    if (isShared) {
+      const key = normName(name);
+      setSharedVotes((prev) => {
+        const rest = prev.filter((v) => !(normName(v.name) === key && v.location === locationId));
+        return nextReaction ? [...rest, { name, location: locationId, reaction: nextReaction }] : rest;
+      });
+      sendVote(name, locationId, nextReaction);
+    }
+  };
+
+  const toggleReaction = (locationId, reactionKey) => {
+    const name = voterName.trim();
+    if (isShared && !name) {
+      setNameDraft('');
+      setNameDialog({ pending: { locationId, reactionKey } });
+      return;
+    }
+    applyReaction(name, locationId, reactionKey);
+  };
+
+  const openNameDialog = () => {
+    setNameDraft(voterName);
+    setNameDialog({});
+  };
+
+  const submitName = async (e) => {
+    e.preventDefault();
+    const name = nameDraft.trim().slice(0, 40);
+    if (!name) return;
+    const pending = nameDialog && nameDialog.pending;
+    const changed = normName(name) !== normName(voterName);
+    setVoterName(name);
+    setNameDialog(null);
+
+    if (isShared && changed) {
+      const local = userVotes;
+      if (pending) {
+        // Голос, ради которого спросили имя, учитываем сразу
+        const cur = local[pending.locationId] || {};
+        const next = { ...local };
+        if (cur[pending.reactionKey]) delete next[pending.locationId];
+        else next[pending.locationId] = { [pending.reactionKey]: true };
+        setUserVotes(next);
+        await uploadLocalIfNeeded(sharedVotes, name, next);
+        return;
+      }
+      await uploadLocalIfNeeded(sharedVotes, name, local);
+      return;
+    }
+    if (pending) applyReaction(name, pending.locationId, pending.reactionKey);
+  };
+
+  const resetAllVotes = async () => {
+    const name = voterName.trim();
+    const mine = Object.keys(userVotes);
     setUserVotes({});
+    if (isShared && name) {
+      const key = normName(name);
+      setSharedVotes((prev) => prev.filter((v) => normName(v.name) !== key));
+      for (const locationId of mine) {
+        await sendVote(name, locationId, '');
+      }
+    }
   };
 
   const allLocations = useMemo(
@@ -508,17 +676,40 @@ export default function App() {
   const stats = useMemo(() => {
     let loveCount = 0;
     let maybeCount = 0;
-    let votedLocations = 0;
-    allLocations.forEach((loc) => {
-      const v = userVotes[loc.id];
-      if (v) {
-        if (v.love) loveCount++;
-        if (v.maybe) maybeCount++;
-        if (v.love || v.maybe) votedLocations++;
-      }
+    Object.values(userVotes).forEach((v) => {
+      if (v.love) loveCount++;
+      else if (v.maybe) maybeCount++;
     });
-    return { loveCount, maybeCount, votedLocations };
-  }, [allLocations, userVotes]);
+    return { loveCount, maybeCount, votedLocations: loveCount + maybeCount };
+  }, [userVotes]);
+
+  // Голоса всех по местам: { [locationId]: { love: [имена], maybe: [имена] } }
+  const votesByLocation = useMemo(() => {
+    const map = {};
+    sharedVotes.forEach((v) => {
+      if (!map[v.location]) map[v.location] = { love: [], maybe: [] };
+      if (map[v.location][v.reaction]) map[v.location][v.reaction].push(v.name);
+    });
+    return map;
+  }, [sharedVotes]);
+
+  const participants = useMemo(() => {
+    const seen = new Map();
+    sharedVotes.forEach((v) => {
+      const key = normName(v.name);
+      if (!seen.has(key)) seen.set(key, v.name);
+    });
+    return [...seen.values()];
+  }, [sharedVotes]);
+
+  // Лидеры общего голосования по 🔥
+  const leaders = useMemo(() => {
+    return allLocations
+      .map((loc) => ({ loc, love: (votesByLocation[loc.id]?.love || []).length }))
+      .filter((x) => x.love > 0)
+      .sort((a, b) => b.love - a.love || a.loc.order - b.loc.order)
+      .slice(0, 5);
+  }, [allLocations, votesByLocation]);
 
   const visibleDays = useMemo(() => {
     return DAYS_DATA.filter((day) => selectedDay === 'all' || day.id === selectedDay);
@@ -588,6 +779,14 @@ export default function App() {
     setTimeout(() => setCopied(false), 2500);
   };
 
+  const syncLabel = {
+    off: null,
+    loading: 'Загружаю голоса…',
+    saving: 'Сохраняю…',
+    ok: `Общее голосование · ${participants.length} ${plural(participants.length, ['участник', 'участника', 'участников'])}`,
+    error: 'Нет связи с таблицей — голос мог не сохраниться'
+  }[syncState];
+
   const cities = ['Дортмунд', '(Эссен)', 'Амстердам', 'Роттердам', 'Брюгге', '(Гент / Ахен)', 'Кёльн'];
 
   const tabClass = (active) =>
@@ -604,13 +803,33 @@ export default function App() {
       {/* Верхняя строка-меню */}
       <div className="border-b border-neutral-900/10">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-4 sm:px-8">
-          <Label className="text-neutral-900">Eurotrip / 2026–27</Label>
-          <button
-            onClick={() => setIsSummaryOpen(true)}
-            className="font-mono-ui text-[11px] uppercase tracking-[0.08em] text-neutral-900 underline-offset-4 hover:underline"
-          >
-            Мой выбор ({pad(stats.votedLocations)})
-          </button>
+          <div className="flex min-w-0 items-center gap-4">
+            <Label className="shrink-0 text-neutral-900">Eurotrip / 2026–27</Label>
+            {syncLabel && (
+              <Label className={`hidden truncate md:inline ${syncState === 'error' ? 'text-red-700' : ''}`}>
+                <span className={`mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle ${
+                  syncState === 'error' ? 'bg-red-700' : syncState === 'ok' ? 'bg-emerald-600' : 'bg-neutral-400'
+                }`} />
+                {syncLabel}
+              </Label>
+            )}
+          </div>
+          <div className="flex shrink-0 items-center gap-5">
+            {(isShared || voterName) && (
+              <button
+                onClick={openNameDialog}
+                className="font-mono-ui text-[11px] uppercase tracking-[0.08em] text-neutral-500 underline-offset-4 hover:text-neutral-900 hover:underline"
+              >
+                {voterName ? `Вы: ${voterName}` : 'Представиться'}
+              </button>
+            )}
+            <button
+              onClick={() => setIsSummaryOpen(true)}
+              className="font-mono-ui text-[11px] uppercase tracking-[0.08em] text-neutral-900 underline-offset-4 hover:underline"
+            >
+              Мой выбор ({pad(stats.votedLocations)})
+            </button>
+          </div>
         </div>
       </div>
 
@@ -638,15 +857,54 @@ export default function App() {
           <div className="md:col-span-5">
             <Label>Как голосовать</Label>
             <p className="mt-3 text-sm leading-relaxed text-neutral-600">
-              Отмечайте места: 🔥 Круто, хочу или 🤔 Под вопросом — и отправьте свой список в общий
-              чат. Название места можно скопировать кнопкой рядом с ним.
+              {isShared
+                ? 'Отмечайте места: 🔥 Круто, хочу или 🤔 Под вопросом. Голоса видны всем — на карточках и в рейтинге ниже. Название места можно скопировать кнопкой рядом с ним.'
+                : 'Отмечайте места: 🔥 Круто, хочу или 🤔 Под вопросом — и отправьте свой список в общий чат. Название места можно скопировать кнопкой рядом с ним.'}
             </p>
             <div className="mt-4 flex gap-6 font-mono-ui text-xs text-neutral-900">
+              {isShared && <span className="text-neutral-500">Мои:</span>}
               <span>🔥 {pad(stats.loveCount)}</span>
               <span>🤔 {pad(stats.maybeCount)}</span>
             </div>
           </div>
         </div>
+
+        {isShared && (
+          <div className="mt-12 border-t border-neutral-900/15 pt-6">
+            <div className="flex items-baseline justify-between gap-4">
+              <Label>Общий рейтинг · 🔥</Label>
+              {syncState === 'error' && (
+                <button
+                  onClick={() => refresh()}
+                  className="font-mono-ui text-[11px] uppercase tracking-[0.08em] text-red-700 underline underline-offset-4"
+                >
+                  Обновить
+                </button>
+              )}
+            </div>
+            {leaders.length === 0 ? (
+              <p className="mt-3 text-sm text-neutral-500">
+                {syncState === 'loading' ? 'Загружаю…' : 'Пока никто не голосовал — будьте первым.'}
+              </p>
+            ) : (
+              <ol className="mt-3">
+                {leaders.map(({ loc, love }) => (
+                  <li
+                    key={loc.id}
+                    className="grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-baseline gap-3 border-b border-neutral-900/10 py-2.5"
+                  >
+                    <Label>{pad(loc.order)}</Label>
+                    <span className="min-w-0">
+                      <span className="text-base font-medium tracking-tight sm:text-lg">{loc.title}</span>
+                      <span className="ml-2 text-sm text-neutral-500">{votesByLocation[loc.id].love.join(', ')}</span>
+                    </span>
+                    <span className="font-mono-ui text-sm whitespace-nowrap">🔥 {love}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div>
+        )}
       </header>
 
       {/* Липкая навигация по дням */}
@@ -784,10 +1042,25 @@ export default function App() {
                               >
                                 <span className={isActive ? '' : 'grayscale'}>{r.emoji}</span>
                                 <span className="truncate">{r.label}</span>
+                                {isShared && (votesByLocation[loc.id]?.[r.key] || []).length > 0 && (
+                                  <span className="font-mono-ui opacity-60">{votesByLocation[loc.id][r.key].length}</span>
+                                )}
                               </button>
                             );
                           })}
                         </div>
+                        {isShared && votesByLocation[loc.id] && (
+                          <div className="mt-2.5 space-y-1 text-xs leading-relaxed text-neutral-500">
+                            {REACTION_TYPES.map((r) =>
+                              votesByLocation[loc.id][r.key].length > 0 ? (
+                                <p key={r.key}>
+                                  <span className="mr-1.5">{r.emoji}</span>
+                                  {votesByLocation[loc.id][r.key].join(', ')}
+                                </p>
+                              ) : null
+                            )}
+                          </div>
+                        )}
                       </article>
                     );
                   })}
@@ -853,15 +1126,19 @@ export default function App() {
             </div>
 
             <div className="space-y-8 overflow-y-auto px-6 py-6">
-              <div>
-                <Label>Ваше имя</Label>
-                <input
-                  type="text"
-                  value={voterName}
-                  onChange={(e) => setVoterName(e.target.value)}
-                  placeholder="Например: Саша"
-                  className="mt-2 w-full border-b border-neutral-900/20 bg-transparent py-2 text-2xl font-light tracking-tight outline-none placeholder:text-neutral-300 focus:border-neutral-900"
-                />
+              <div className="flex items-end justify-between gap-4 border-b border-neutral-900/20 pb-2">
+                <div className="min-w-0">
+                  <Label>Ваше имя</Label>
+                  <p className={`mt-2 truncate text-2xl font-light tracking-tight ${voterName ? '' : 'text-neutral-300'}`}>
+                    {voterName || 'Не указано'}
+                  </p>
+                </div>
+                <button
+                  onClick={openNameDialog}
+                  className="shrink-0 pb-1 font-mono-ui text-[11px] uppercase tracking-[0.08em] underline underline-offset-4"
+                >
+                  {voterName ? 'Сменить' : 'Указать'}
+                </button>
               </div>
 
               <div>
@@ -897,6 +1174,60 @@ export default function App() {
               </button>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Окно ввода имени */}
+      {nameDialog && (
+        <div
+          className="fixed inset-0 z-[60] flex items-end justify-center bg-neutral-900/40 backdrop-blur-sm sm:items-center sm:p-6"
+          onClick={() => setNameDialog(null)}
+        >
+          <form
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="name-dialog-title"
+            onSubmit={submitName}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md bg-[#F2F1ED] shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b border-neutral-900/15 px-6 py-4">
+              <Label className="text-neutral-900">
+                <span id="name-dialog-title">Как вас зовут?</span>
+              </Label>
+              <button
+                type="button"
+                onClick={() => setNameDialog(null)}
+                aria-label="Закрыть"
+                className="-mr-1 p-1 text-neutral-500 transition hover:text-neutral-900"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="px-6 py-6">
+              <p className="text-sm leading-relaxed text-neutral-600">
+                {isShared
+                  ? 'Имя покажется рядом с вашими реакциями. Под этим же именем можно голосовать с другого телефона или ноутбука.'
+                  : 'Имя подпишет ваш список, когда вы скопируете его в чат.'}
+              </p>
+              <input
+                type="text"
+                autoFocus
+                value={nameDraft}
+                maxLength={40}
+                onChange={(e) => setNameDraft(e.target.value)}
+                placeholder="Например: Саша"
+                className="mt-5 w-full border-b border-neutral-900/20 bg-transparent py-2 text-2xl font-light tracking-tight outline-none placeholder:text-neutral-300 focus:border-neutral-900"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={!nameDraft.trim()}
+              className="w-full bg-neutral-900 px-6 py-4 font-mono-ui text-[11px] uppercase tracking-[0.08em] text-[#F2F1ED] transition hover:bg-neutral-700 disabled:bg-neutral-400"
+            >
+              {nameDialog.pending ? 'Сохранить и проголосовать' : 'Сохранить'}
+            </button>
+          </form>
         </div>
       )}
     </div>
