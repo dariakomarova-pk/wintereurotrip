@@ -589,6 +589,7 @@ export default function App() {
   const [isSummaryOpen, setIsSummaryOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [copiedTitleId, setCopiedTitleId] = useState(null);
+  const [copiedGroup, setCopiedGroup] = useState(false);
   const pendingRef = useRef(0);
 
   const isShared = Boolean(VOTES_API);
@@ -890,6 +891,35 @@ export default function App() {
     setTimeout(() => setCopiedTitleId((cur) => (cur === loc.id ? null : cur)), 1800);
   };
 
+  // Сводка всей группы для чата: места с голосами, по убыванию 🔥
+  const buildGroupText = () => {
+    const lines = [
+      '🗳 Итоги голосования — евротур 30.12 – 05.01',
+      `Участники (${participants.length}): ${participants.join(', ')}`,
+      ''
+    ];
+    const ranked = allLocations
+      .map((loc) => ({ loc, v: votesByLocation[loc.id] || { love: [], maybe: [] } }))
+      .filter(({ v }) => v.love.length + v.maybe.length > 0)
+      .sort((a, b) => b.v.love.length - a.v.love.length || b.v.maybe.length - a.v.maybe.length || a.loc.order - b.loc.order);
+    ranked.forEach(({ loc, v }, i) => {
+      lines.push(`${i + 1}. ${loc.title} (${loc.city}) — 🔥${v.love.length} 🤔${v.maybe.length}`);
+      const who = [];
+      if (v.love.length) who.push(`🔥 ${v.love.join(', ')}`);
+      if (v.maybe.length) who.push(`🤔 ${v.maybe.join(', ')}`);
+      lines.push(`   ${who.join(' · ')}`);
+    });
+    const untouched = allLocations.length - ranked.length;
+    if (untouched > 0) lines.push('', `Без голосов: ${untouched} ${plural(untouched, ['место', 'места', 'мест'])}`);
+    return lines.join('\n');
+  };
+
+  const handleCopyGroupResults = async () => {
+    await copyText(buildGroupText());
+    setCopiedGroup(true);
+    setTimeout(() => setCopiedGroup(false), 2500);
+  };
+
   const handleCopyResults = async () => {
     await copyText(buildShareText());
     setCopied(true);
@@ -1189,24 +1219,76 @@ export default function App() {
           })}
       </main>
 
-      {/* Футер */}
-      <footer className="mx-auto max-w-[1400px] px-5 pt-20 pb-12 sm:px-8">
+      {/* Футер: общие итоги голосования */}
+      <footer id="results" className="mx-auto max-w-[1400px] px-5 pt-20 pb-12 sm:px-8">
         <Label>(Итоги)</Label>
-        <div className="mt-4 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <p className="max-w-3xl text-4xl leading-[1.05] font-medium tracking-[-0.03em] sm:text-6xl">
-            Готовы поделиться
-            <br />
-            <span className="text-neutral-400">реакциями с ребятами?</span>
-          </p>
-          <div className="flex items-center gap-3">
-            {stats.votedLocations > 0 && (
+        {isShared ? (
+          <>
+            <div className="mt-4 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+              <div>
+                <h2 className="text-4xl leading-[1.05] font-medium tracking-[-0.03em] sm:text-6xl">Общие итоги</h2>
+                <p className="mt-3 text-sm text-neutral-500">
+                  {participants.length > 0
+                    ? `${participants.length} ${plural(participants.length, ['участник', 'участника', 'участников'])} · ${sharedVotes.length} ${plural(sharedVotes.length, ['голос', 'голоса', 'голосов'])}: ${participants.join(', ')}`
+                    : 'Пока никто не голосовал'}
+                </p>
+              </div>
               <button
-                onClick={resetAllVotes}
-                className="border border-neutral-900/20 px-5 py-3 font-mono-ui text-[11px] uppercase tracking-[0.08em] transition hover:border-neutral-900"
+                onClick={handleCopyGroupResults}
+                disabled={sharedVotes.length === 0}
+                className="flex shrink-0 items-center justify-center gap-2 bg-neutral-900 px-5 py-3 font-mono-ui text-[11px] uppercase tracking-[0.08em] text-[#F2F1ED] transition hover:bg-neutral-700 disabled:bg-neutral-400"
               >
-                Сбросить
+                {copiedGroup ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                {copiedGroup ? 'Скопировано — вставляй в чат' : 'Скопировать итоги в чат'}
               </button>
-            )}
+            </div>
+
+            {/* Таблица всех мест по дням */}
+            <div className="mt-12">
+              {DAYS_DATA.map((day) => (
+                <div key={day.id} className="grid gap-x-8 border-t border-neutral-900/15 py-5 md:grid-cols-12">
+                  <div className="pb-3 md:col-span-3 md:pb-0">
+                    <Label className="text-neutral-900">{day.shortLabel}</Label>
+                    <p className="mt-1 text-xs text-neutral-500">{day.route}</p>
+                  </div>
+                  <ul className="md:col-span-9">
+                    {day.locations.map((loc) => {
+                      const v = votesByLocation[loc.id] || { love: [], maybe: [] };
+                      const empty = v.love.length === 0 && v.maybe.length === 0;
+                      return (
+                        <li
+                          key={loc.id}
+                          className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 border-b border-neutral-900/10 py-3 last:border-b-0 sm:grid-cols-[2.5rem_minmax(0,1fr)_7.5rem]"
+                        >
+                          <Label className="pt-0.5">{pad(loc.order)}</Label>
+                          <div className="min-w-0">
+                            <p className={`text-[15px] leading-snug ${empty ? 'text-neutral-400' : 'font-medium'}`}>{loc.title}</p>
+                            {!empty && (
+                              <p className="mt-1 text-xs leading-relaxed text-neutral-500">
+                                {v.love.length > 0 && <span className="mr-3">🔥 {v.love.join(', ')}</span>}
+                                {v.maybe.length > 0 && <span>🤔 {v.maybe.join(', ')}</span>}
+                              </p>
+                            )}
+                          </div>
+                          <div className="col-start-2 mt-1.5 flex gap-4 font-mono-ui text-xs whitespace-nowrap sm:col-start-auto sm:mt-0 sm:justify-end">
+                            <span className={v.love.length ? 'text-neutral-900' : 'text-neutral-300'}>🔥 {v.love.length}</span>
+                            <span className={v.maybe.length ? 'text-neutral-900' : 'text-neutral-300'}>🤔 {v.maybe.length}</span>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </>
+        ) : (
+          <div className="mt-4 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+            <p className="max-w-3xl text-4xl leading-[1.05] font-medium tracking-[-0.03em] sm:text-6xl">
+              Готовы поделиться
+              <br />
+              <span className="text-neutral-400">реакциями с ребятами?</span>
+            </p>
             <button
               onClick={() => setIsSummaryOpen(true)}
               className="bg-neutral-900 px-5 py-3 font-mono-ui text-[11px] uppercase tracking-[0.08em] text-[#F2F1ED] transition hover:bg-neutral-700"
@@ -1214,9 +1296,9 @@ export default function App() {
               Итоги для чата ({pad(stats.votedLocations)}) →
             </button>
           </div>
-        </div>
-        <div className="mt-20 flex justify-between border-t border-neutral-900/15 pt-4">
-          <Label>Отметки хранятся в этом браузере</Label>
+        )}
+        <div className="mt-16 flex flex-wrap justify-between gap-3 border-t border-neutral-900/15 pt-4">
+          <Label>{isShared ? 'Голоса хранятся в общей Google Таблице' : 'Отметки хранятся в этом браузере'}</Label>
           <Label>30.12 — 05.01</Label>
         </div>
       </footer>
