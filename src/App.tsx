@@ -22,8 +22,7 @@ const DAYS_DATA = [
         why: 'Выглядит как декорации к футуристическому фильму — гигантские ржавые конструкции, красные башни и огромный оранжевый эскалатор. Зимой здесь часто заливают каток вдоль коксовых печей.',
         links: [
           { type: 'site', label: 'Сайт', url: 'https://www.zollverein.de/' },
-          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJiZ9p4O7nuEcRGmxbuL9Y9Xg' },
-          { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/zechezollverein/' }
+          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJiZ9p4O7nuEcRGmxbuL9Y9Xg' }
         ]
       },
       {
@@ -38,7 +37,7 @@ const DAYS_DATA = [
         why: 'Около 2000 лучших гаджетов, мебели, транспорта и предметов быта со всего мира — и почти всё можно трогать руками! Открыт 30 декабря с 11:00 до 18:00.',
         links: [
           { type: 'site', label: 'Сайт', url: 'https://www.red-dot-design-museum.de/' },
-          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJiZ9p4O7nuEcR4kf3P0UR3MA' },
+          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJiZ9p4O7nuEcR4kf3P0UR3MA' },
           { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/reddotdesignmuseum/' }
         ]
       }
@@ -80,7 +79,7 @@ const DAYS_DATA = [
         why: 'Город превращается в ночную галерею под открытым небом. Можно пройти пешком по набережным или взять тёплый кораблик. Важно: 31 декабря работает с 16:30 только до 21:00!',
         links: [
           { type: 'site', label: 'Сайт и маршрут', url: 'https://amsterdamlightfestival.com/' },
-          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJgWwiUlUJxkcRtKLZPO92VRI' },
+          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJgWwiUlUJxkcRtKLZPO92VRI' },
           { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/amsterdamlightfestival/' }
         ]
       },
@@ -96,7 +95,7 @@ const DAYS_DATA = [
         why: 'В Нидерландах запрещены частные фейерверки, поэтому весь город собирается здесь ради масштабного шоу с обратным отсчётом и музыкой (приходить лучше к 22:30–23:00).',
         links: [
           { type: 'site', label: 'Сайт', url: 'https://www.museumplein.nl/' },
-          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ8fHAr5oJxkcRYbV0gKUKxfk' }
+          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ8fHAr5oJxkcRYbV0gKUKxfk' }
         ]
       }
     ]
@@ -120,7 +119,7 @@ const DAYS_DATA = [
         why: 'Грандиозная ретроспектива Яёи Кусамы — 70 лет творчества, легендарные зеркальные комнаты бесконечности, скульптуры в горошек и новые инсталляции. Открыт 1 января с 10:00 до 18:00.',
         links: [
           { type: 'site', label: 'Сайт выставки', url: 'https://www.stedelijk.nl/en/exhibitions/yayoi-kusama-en' },
-          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJKzDpZ-UJxkcR6tvKHK2aPOw' },
+          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJKzDpZ-UJxkcR6tvKHK2aPOw' },
           { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/stedelijkmuseum/' }
         ]
       },
@@ -137,7 +136,7 @@ const DAYS_DATA = [
         links: [
           { type: 'site', label: 'Сайт STRAAT', url: 'https://straatmuseum.com/' },
           { type: 'site', label: 'Сайт NDSM', url: 'http://www.ndsm.nl/' },
-          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJWyBBSNQJxkcRg0yZycbgw-k' },
+          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJWyBBSNQJxkcRg0yZycbgw-k' },
           { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/straatmuseum/' }
         ]
       },
@@ -153,7 +152,7 @@ const DAYS_DATA = [
         why: 'Интерактивная экспозиция об истории кино в подвале, временные выставки и супер-видовой ресторан-бар с панорамными окнами на воду.',
         links: [
           { type: 'site', label: 'Сайт', url: 'https://www.eyefilm.nl/en' },
-          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ2eGVTbQJxkcRuT5BhGHEIrM' },
+          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ2eGVTbQJxkcRuT5BhGHEIrM' },
           { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/eyefilmmuseum/' }
         ]
       }
@@ -219,7 +218,7 @@ const DAYS_DATA = [
         why: 'Рождественские рынки на площади Маркт и Simon Stevinplein работают до 3 января включительно (в субботу до 23:30)! Успеваем застать глинтвейн, бельгийские вафли и вечернюю подсветку.',
         links: [
           { type: 'site', label: 'Winter Glow', url: 'https://www.visitbruges.be/en/winter-glow/christmas-markets' },
-          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJDUIewdBQw0cR902DyFrzoho' },
+          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJDUIewdBQw0cR902DyFrzoho' },
           { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/visitbruges/' }
         ]
       }
@@ -261,6 +260,10 @@ const DAYS_DATA = [
         ],
         what: 'Короткая остановка на кофе и прогулку (если выедем из Брюгге раньше 9:00 и ненадолго).',
         why: 'В Генте (40 мин от Брюгге) — набережная Граслей и графский замок в центре; в Ахене (на границе с Германией) — древний собор Карла Великого и знаменитые пряники Aachener Printen.',
+        googleSearches: [
+          { label: 'Погуглить: Гент', query: 'Гент Бельгия что посмотреть' },
+          { label: 'Погуглить: Ахен', query: 'Ахен Германия что посмотреть' }
+        ],
         links: [
           { type: 'site', label: 'Сайт Гента', url: 'http://www.gent.be/' },
           { type: 'map', label: 'Карта: Гент', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJrUOUM-Fww0cRQFFNL6uZAAQ' },
@@ -280,7 +283,7 @@ const DAYS_DATA = [
         why: 'Настоящая мини-фабрика шоколада Lindt за стеклом, тропическая оранжерея с какао-деревьями и трёхметровый золотой шоколадный фонтан с вафлями. Работает до 18:00 — лучше быть к 15:30.',
         links: [
           { type: 'site', label: 'Сайт музея', url: 'https://www.schokoladenmuseum.de/en/' },
-          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJMQAB7LQlv0cRtfDva5AogLU' },
+          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJMQAB7LQlv0cRtfDva5AogLU' },
           { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/schokoladenmuseum_koeln/' }
         ]
       }
@@ -305,7 +308,7 @@ const DAYS_DATA = [
         why: 'Внутри поражают масштаб сводов, витражи (включая пиксельный витраж Герхарда Рихтера) и золотой ларец волхвов. Можно подняться на южную башню (533 ступени) за панорамой города (€12).',
         links: [
           { type: 'site', label: 'Сайт', url: 'https://www.koelner-dom.de/' },
-          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJLz2cNqUlv0cRxqnjljiR7Ck' },
+          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJLz2cNqUlv0cRxqnjljiR7Ck' },
           { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/koelnerdom_official/' }
         ]
       },
@@ -320,7 +323,7 @@ const DAYS_DATA = [
         what: 'Знаменитый арочный мост через Рейн прямо за собором, увешанный сотнями тысяч замочков.',
         why: 'С противоположного берега (район Дойц) открывается самый классический открыточный ракурс на мост и шпили Кёльнского собора, особенно на закате.',
         links: [
-          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJBYVbfEhov0cR8QZkCAwSP6s' }
+          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJBYVbfEhov0cR8QZkCAwSP6s' }
         ]
       },
       {
@@ -335,7 +338,7 @@ const DAYS_DATA = [
         why: 'Архитектурный шедевр: здание из серого кирпича встроено в руины готической церкви. Внутри — тишина, игра света и диалог средневековых икон и современного искусства (по понедельникам открыт с 12:00 до 17:00).',
         links: [
           { type: 'site', label: 'Сайт', url: 'http://www.kolumba.de/' },
-          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJlYtXVK4lv0cRNgWmALxVvkc' },
+          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJlYtXVK4lv0cRNgWmALxVvkc' },
           { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/kolumbakoeln/' }
         ]
       },
@@ -374,7 +377,7 @@ const DAYS_DATA = [
         what: 'Исторический центр вдоль набережной Рейна с разноцветными узкими домиками на площади Фишмаркт и старинными пивными (Brauhaus).',
         why: 'Спокойная финальная прогулка, покупка сувениров (одеколона 4711 или горчицы), бокал свежего кёльша на дорожку — и выезд в аэропорт.',
         links: [
-          { type: 'map', label: 'Google Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJXyVykKUlv0cRcNctSvxgJwU' }
+          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJXyVykKUlv0cRcNctSvxgJwU' }
         ]
       }
     ]
@@ -1112,20 +1115,22 @@ export default function App() {
                               </a>
                             </li>
                           ))}
-                          <li>
-                            <a
-                              href={`https://www.google.com/search?q=${encodeURIComponent(`${loc.title} ${loc.city}`)}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="group/link inline-flex items-center gap-1 text-[13px] text-neutral-900"
-                            >
-                              <span className="font-mono-ui text-[10px] text-neutral-400 uppercase">G</span>
-                              <span className="underline decoration-neutral-900/25 underline-offset-4 transition group-hover/link:decoration-neutral-900">
-                                Погуглить
-                              </span>
-                              <ArrowUpRight className="h-3 w-3 text-neutral-400 transition group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 group-hover/link:text-neutral-900" />
-                            </a>
-                          </li>
+                          {(loc.googleSearches || [{ label: 'Погуглить', query: `${loc.title} ${loc.city}` }]).map((g) => (
+                            <li key={g.label}>
+                              <a
+                                href={`https://www.google.com/search?q=${encodeURIComponent(g.query)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group/link inline-flex items-center gap-1 text-[13px] text-neutral-900"
+                              >
+                                <span className="font-mono-ui text-[10px] text-neutral-400 uppercase">G</span>
+                                <span className="underline decoration-neutral-900/25 underline-offset-4 transition group-hover/link:decoration-neutral-900">
+                                  {g.label}
+                                </span>
+                                <ArrowUpRight className="h-3 w-3 text-neutral-400 transition group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 group-hover/link:text-neutral-900" />
+                              </a>
+                            </li>
+                          ))}
                         </ul>
 
                         {/* Реакции */}
