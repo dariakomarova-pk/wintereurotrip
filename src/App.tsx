@@ -390,7 +390,7 @@ const LINK_TYPE_LABEL = { site: 'Web', map: 'Map', insta: 'IG' };
 
 // URL веб-приложения Google Apps Script (заканчивается на /exec).
 // Пусто — голоса хранятся только в браузере каждого участника.
-const VOTES_API = '';
+const VOTES_API = 'https://script.google.com/macros/s/AKfycbzLt38y3UK_ULDkQQkgEWEHqL8gAyeGDCIZHbheR0NEli9Uy6ERqq_QMhYPmehLJFtCkw/exec';
 
 const pad = (n) => String(n).padStart(2, '0');
 const normName = (s) => String(s || '').trim().toLowerCase();
