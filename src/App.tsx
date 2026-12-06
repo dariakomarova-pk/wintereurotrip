@@ -166,49 +166,69 @@ const DAYS_DATA = [
     subtitle: 'Смелая архитектура Голландии днём и сказочный Брюгге вечером',
     locations: [
       {
-        id: 'voorlinden-depot',
+        id: 'voorlinden',
         order: 9,
-        title: 'Выбор арт-остановки: Museum Voorlinden или Depot Boijmans',
-        city: 'Вассенар / Роттердам',
+        title: 'Museum Voorlinden',
+        city: 'Вассенар',
         optional: false,
-        timeHint: 'Утро / День',
-        image: [
-          { src: 'images/voorlinden.jpg', label: 'Voorlinden' },
-          { src: 'images/depot.jpg', label: 'Depot Boijmans' }
-        ],
-        what: 'Два главных архитектурно-художественных хита Голландии по пути на юг: павильон в дюнах Voorlinden (бассейн Леандро Эрлиха) или зеркальная чаша фондохранилища Depot Boijmans в Роттердаме.',
-        why: 'Оба места невероятно фотогеничны. Если едем сразу в центр Роттердама — удобнее Depot с зеркальным атриумом, парящими лестницами и смотровой на крыше.',
+        timeHint: 'Утро',
+        image: 'images/voorlinden.jpg',
+        what: 'Частный музей современного искусства в дюнах под Гаагой — светлый павильон посреди парка.',
+        why: 'Гиперреалистичные скульптуры Рона Мьюека и «бассейн» Леандро Эрлиха, под водой которого можно ходить. Это одна из двух арт-остановок дня: выбираем Voorlinden или Depot Boijmans.',
         links: [
-          { type: 'site', label: 'Voorlinden', url: 'http://www.voorlinden.nl/' },
-          { type: 'map', label: 'Карта Voorlinden', q: 'Museum Voorlinden, Wassenaar', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJEdU4eNG5xUcR73LfUY3FVcY' },
-          { type: 'site', label: 'Depot Boijmans', url: 'https://www.boijmans.nl/depot' },
-          { type: 'map', label: 'Карта Depot', q: 'Depot Boijmans Van Beuningen, Rotterdam', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJO92km581xEcRVv_uxle7wow' },
-          { type: 'insta', label: 'Insta Depot', url: 'https://www.instagram.com/boijmans/' }
+          { type: 'site', label: 'Сайт', url: 'http://www.voorlinden.nl/' },
+          { type: 'map', label: 'Карты', q: 'Museum Voorlinden, Wassenaar', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJEdU4eNG5xUcR73LfUY3FVcY' }
         ]
       },
       {
-        id: 'rotterdam-markthal',
+        id: 'depot-boijmans',
         order: 10,
-        title: 'Роттердам: Markthal и Кубические дома',
+        title: 'Depot Boijmans Van Beuningen',
+        city: 'Роттердам',
+        optional: false,
+        timeHint: 'Утро / День',
+        image: 'images/depot.jpg',
+        what: 'Первое в мире открытое для публики фондохранилище музея — зеркальная «чаша» у Музейного парка Роттердама.',
+        why: 'Зеркальный атриум с парящими лестницами и стеклянными витринами, а на крыше — берёзовая роща и смотровая площадка. Удобнее, если едем сразу в центр Роттердама. Альтернатива — Voorlinden.',
+        links: [
+          { type: 'site', label: 'Сайт', url: 'https://www.boijmans.nl/depot' },
+          { type: 'map', label: 'Карты', q: 'Depot Boijmans Van Beuningen, Rotterdam', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJO92km581xEcRVv_uxle7wow' },
+          { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/boijmans/' }
+        ]
+      },
+      {
+        id: 'markthal',
+        order: 11,
+        title: 'Markthal',
         city: 'Роттердам',
         optional: false,
         timeHint: 'Обед',
-        image: [
-          { src: 'images/markthal.jpg', label: 'Markthal' },
-          { src: 'images/cubes.jpg', label: 'Кубические дома' }
-        ],
-        what: 'Два соседствующих архитектурных символа ультрасовременного Роттердама.',
-        why: 'Markthal — гигантская жилая арка с гастрорынком под самым большим в мире потолочным панно «Рог изобилия» (идеально для обеда!). Через дорогу — жёлтые Кубические дома, поставленные на угол под 45°.',
+        image: 'images/markthal.jpg',
+        what: 'Гигантская жилая арка с крытым гастрорынком внутри.',
+        why: 'Под сводом — самое большое в мире потолочное панно «Рог изобилия», а внизу десятки прилавков и кафе. Идеальное место для обеда.',
         links: [
-          { type: 'site', label: 'Кубические дома', url: 'https://kubuswoning.nl/' },
-          { type: 'map', label: 'Карта: Markthal', q: 'Markthal, Rotterdam', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJf27if1wzxEcRw_fCZOEpock' },
-          { type: 'map', label: 'Карта: Кубы', q: 'Kubuswoningen, Rotterdam', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJme9_VUMzxEcRvqXxlJ200FY' },
+          { type: 'map', label: 'Карты', q: 'Markthal, Rotterdam', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJf27if1wzxEcRw_fCZOEpock' },
           { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/markthalrotterdam/' }
         ]
       },
       {
+        id: 'cube-houses',
+        order: 12,
+        title: 'Кубические дома (Kubuswoningen)',
+        city: 'Роттердам',
+        optional: false,
+        timeHint: 'После обеда',
+        image: 'images/cubes.jpg',
+        what: 'Квартал жёлтых домов-кубов, поставленных на угол под 45°, архитектор Пит Блом.',
+        why: 'Прямо через дорогу от Markthal. Один из домов открыт как музей — можно зайти и посмотреть, как живут внутри наклонного куба.',
+        links: [
+          { type: 'site', label: 'Сайт', url: 'https://kubuswoning.nl/' },
+          { type: 'map', label: 'Карты', q: 'Kubuswoningen, Rotterdam', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJme9_VUMzxEcRvqXxlJ200FY' }
+        ]
+      },
+      {
         id: 'bruges-evening',
-        order: 11,
+        order: 13,
         title: 'Вечерний Брюгге: Рождественская ярмарка и Winter Glow',
         city: 'Брюгге',
         optional: false,
@@ -233,7 +253,7 @@ const DAYS_DATA = [
     locations: [
       {
         id: 'bruges-morning',
-        order: 12,
+        order: 14,
         title: 'Утренний Брюгге: Маркт, Бург, каналы и Бегинаж',
         city: 'Брюгге',
         optional: false,
@@ -248,32 +268,44 @@ const DAYS_DATA = [
         ]
       },
       {
-        id: 'ghent-aachen',
-        order: 13,
-        title: 'Пит-стоп по дороге: Гент или Ахен',
-        city: 'Гент / Ахен',
+        id: 'ghent',
+        order: 15,
+        title: 'Гент: набережная Граслей и замок Гравенстен',
+        city: 'Гент',
         optional: true,
         timeHint: 'Если выедем раньше',
-        image: [
-          { src: 'images/gent.jpg', label: 'Гент' },
-          { src: 'images/aachen.jpg', label: 'Ахен' }
-        ],
-        what: 'Короткая остановка на кофе и прогулку (если выедем из Брюгге раньше 9:00 и ненадолго).',
-        why: 'В Генте (40 мин от Брюгге) — набережная Граслей и графский замок в центре; в Ахене (на границе с Германией) — древний собор Карла Великого и знаменитые пряники Aachener Printen.',
+        image: 'images/gent.jpg',
+        what: 'Средневековый фламандский город в 40 минутах от Брюгге.',
+        why: 'Набережная Граслей с гильдейскими домами и графский замок прямо в центре. Короткая остановка на кофе и прогулку, если выедем из Брюгге раньше 9:00. Альтернатива — Ахен.',
         googleSearches: [
-          { label: 'Погуглить: Гент', query: 'Гент Бельгия что посмотреть' },
-          { label: 'Погуглить: Ахен', query: 'Ахен Германия что посмотреть' }
+          { label: 'Погуглить', query: 'Гент Бельгия что посмотреть' }
         ],
         links: [
-          { type: 'site', label: 'Сайт Гента', url: 'http://www.gent.be/' },
-          { type: 'map', label: 'Карта: Гент', q: 'Graslei, Gent', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJrUOUM-Fww0cRQFFNL6uZAAQ' },
-          { type: 'site', label: 'Сайт Ахена', url: 'http://www.aachen.de/' },
-          { type: 'map', label: 'Карта: Ахен', q: 'Aachener Dom, Aachen', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJHRmKsHyZwEcRT0QOC64Oo2M' }
+          { type: 'site', label: 'Сайт', url: 'http://www.gent.be/' },
+          { type: 'map', label: 'Карты', q: 'Graslei, Gent', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJrUOUM-Fww0cRQFFNL6uZAAQ' }
+        ]
+      },
+      {
+        id: 'aachen',
+        order: 16,
+        title: 'Ахен: собор Карла Великого',
+        city: 'Ахен',
+        optional: true,
+        timeHint: 'По пути в Кёльн',
+        image: 'images/aachen.jpg',
+        what: 'Древний имперский город прямо на границе Бельгии и Германии.',
+        why: 'Собор Карла Великого — первый объект ЮНЕСКО в Германии — и знаменитые пряники Aachener Printen. Альтернатива — Гент.',
+        googleSearches: [
+          { label: 'Погуглить', query: 'Ахен Германия что посмотреть' }
+        ],
+        links: [
+          { type: 'site', label: 'Сайт', url: 'http://www.aachen.de/' },
+          { type: 'map', label: 'Карты', q: 'Aachener Dom, Aachen', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJHRmKsHyZwEcRT0QOC64Oo2M' }
         ]
       },
       {
         id: 'cologne-chocolate',
-        order: 14,
+        order: 17,
         title: 'Музей шоколада в Кёльне (Schokoladenmuseum)',
         city: 'Кёльн',
         optional: false,
@@ -298,7 +330,7 @@ const DAYS_DATA = [
     locations: [
       {
         id: 'cologne-cathedral',
-        order: 15,
+        order: 18,
         title: 'Кёльнский собор (Kölner Dom)',
         city: 'Кёльн',
         optional: false,
@@ -314,7 +346,7 @@ const DAYS_DATA = [
       },
       {
         id: 'hohenzollern-bridge',
-        order: 16,
+        order: 19,
         title: 'Мост Гогенцоллернов (Hohenzollernbrücke)',
         city: 'Кёльн',
         optional: false,
@@ -328,7 +360,7 @@ const DAYS_DATA = [
       },
       {
         id: 'kolumba-museum',
-        order: 17,
+        order: 20,
         title: 'Музей Колумба (Kolumba)',
         city: 'Кёльн',
         optional: false,
@@ -344,7 +376,7 @@ const DAYS_DATA = [
       },
       {
         id: 'belgisches-ehrenfeld',
-        order: 18,
+        order: 21,
         title: 'Бельгийский квартал и Эренфельд',
         city: 'Кёльн',
         optional: false,
@@ -368,7 +400,7 @@ const DAYS_DATA = [
     locations: [
       {
         id: 'cologne-altstadt',
-        order: 19,
+        order: 22,
         title: 'Старый город Кёльна (Altstadt) → Аэропорт ✈️',
         city: 'Кёльн',
         optional: false,
