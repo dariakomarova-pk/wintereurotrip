@@ -22,7 +22,7 @@ const DAYS_DATA = [
         why: 'Выглядит как декорации к футуристическому фильму — гигантские ржавые конструкции, красные башни и огромный оранжевый эскалатор. Зимой здесь часто заливают каток вдоль коксовых печей.',
         links: [
           { type: 'site', label: 'Сайт', url: 'https://www.zollverein.de/' },
-          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJiZ9p4O7nuEcRGmxbuL9Y9Xg' }
+          { type: 'map', label: 'Карты', q: 'Zeche Zollverein, Essen', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJiZ9p4O7nuEcRGmxbuL9Y9Xg' }
         ]
       },
       {
@@ -37,7 +37,7 @@ const DAYS_DATA = [
         why: 'Около 2000 лучших гаджетов, мебели, транспорта и предметов быта со всего мира — и почти всё можно трогать руками! Открыт 30 декабря с 11:00 до 18:00.',
         links: [
           { type: 'site', label: 'Сайт', url: 'https://www.red-dot-design-museum.de/' },
-          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJiZ9p4O7nuEcR4kf3P0UR3MA' },
+          { type: 'map', label: 'Карты', q: 'Red Dot Design Museum, Essen', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJiZ9p4O7nuEcR4kf3P0UR3MA' },
           { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/reddotdesignmuseum/' }
         ]
       }
@@ -62,8 +62,8 @@ const DAYS_DATA = [
         why: 'Идеально для предновогоднего бранча и неспешного променада. Обязательно попробовать oliebollen — традиционные новогодние голландские пончики с сахарной пудрой из уличных киосков.',
         links: [
           { type: 'site', label: 'Гид по 9 улочкам', url: 'http://www.de9straatjes.nl/' },
-          { type: 'map', label: 'Карта: 9 улочек', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJE2ABp8MJxkcRLPM1iYnuoIA' },
-          { type: 'map', label: 'Карта: Йордан', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJf-GU6NoJxkcRHOqk5aT6MoY' },
+          { type: 'map', label: 'Карта: 9 улочек', q: 'De Negen Straatjes, Amsterdam', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJE2ABp8MJxkcRLPM1iYnuoIA' },
+          { type: 'map', label: 'Карта: Йордан', q: 'Jordaan, Amsterdam', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJf-GU6NoJxkcRHOqk5aT6MoY' },
           { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/de9straatjes/' }
         ]
       },
@@ -79,7 +79,7 @@ const DAYS_DATA = [
         why: 'Город превращается в ночную галерею под открытым небом. Можно пройти пешком по набережным или взять тёплый кораблик. Важно: 31 декабря работает с 16:30 только до 21:00!',
         links: [
           { type: 'site', label: 'Сайт и маршрут', url: 'https://amsterdamlightfestival.com/' },
-          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJgWwiUlUJxkcRtKLZPO92VRI' },
+          { type: 'map', label: 'Карты', q: 'Amsterdam Light Festival, Amsterdam', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJgWwiUlUJxkcRtKLZPO92VRI' },
           { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/amsterdamlightfestival/' }
         ]
       },
@@ -95,7 +95,7 @@ const DAYS_DATA = [
         why: 'В Нидерландах запрещены частные фейерверки, поэтому весь город собирается здесь ради масштабного шоу с обратным отсчётом и музыкой (приходить лучше к 22:30–23:00).',
         links: [
           { type: 'site', label: 'Сайт', url: 'https://www.museumplein.nl/' },
-          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ8fHAr5oJxkcRYbV0gKUKxfk' }
+          { type: 'map', label: 'Карты', q: 'Museumplein, Amsterdam', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ8fHAr5oJxkcRYbV0gKUKxfk' }
         ]
       }
     ]
@@ -119,7 +119,7 @@ const DAYS_DATA = [
         why: 'Грандиозная ретроспектива Яёи Кусамы — 70 лет творчества, легендарные зеркальные комнаты бесконечности, скульптуры в горошек и новые инсталляции. Открыт 1 января с 10:00 до 18:00.',
         links: [
           { type: 'site', label: 'Сайт выставки', url: 'https://www.stedelijk.nl/en/exhibitions/yayoi-kusama-en' },
-          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJKzDpZ-UJxkcR6tvKHK2aPOw' },
+          { type: 'map', label: 'Карты', q: 'Stedelijk Museum Amsterdam', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJKzDpZ-UJxkcR6tvKHK2aPOw' },
           { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/stedelijkmuseum/' }
         ]
       },
@@ -136,7 +136,7 @@ const DAYS_DATA = [
         links: [
           { type: 'site', label: 'Сайт STRAAT', url: 'https://straatmuseum.com/' },
           { type: 'site', label: 'Сайт NDSM', url: 'http://www.ndsm.nl/' },
-          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJWyBBSNQJxkcRg0yZycbgw-k' },
+          { type: 'map', label: 'Карты', q: 'STRAAT Museum, NDSM, Amsterdam', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJWyBBSNQJxkcRg0yZycbgw-k' },
           { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/straatmuseum/' }
         ]
       },
@@ -152,7 +152,7 @@ const DAYS_DATA = [
         why: 'Интерактивная экспозиция об истории кино в подвале, временные выставки и супер-видовой ресторан-бар с панорамными окнами на воду.',
         links: [
           { type: 'site', label: 'Сайт', url: 'https://www.eyefilm.nl/en' },
-          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ2eGVTbQJxkcRuT5BhGHEIrM' },
+          { type: 'map', label: 'Карты', q: 'Eye Filmmuseum, Amsterdam', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ2eGVTbQJxkcRuT5BhGHEIrM' },
           { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/eyefilmmuseum/' }
         ]
       }
@@ -180,9 +180,9 @@ const DAYS_DATA = [
         why: 'Оба места невероятно фотогеничны. Если едем сразу в центр Роттердама — удобнее Depot с зеркальным атриумом, парящими лестницами и смотровой на крыше.',
         links: [
           { type: 'site', label: 'Voorlinden', url: 'http://www.voorlinden.nl/' },
-          { type: 'map', label: 'Карта Voorlinden', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJEdU4eNG5xUcR73LfUY3FVcY' },
+          { type: 'map', label: 'Карта Voorlinden', q: 'Museum Voorlinden, Wassenaar', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJEdU4eNG5xUcR73LfUY3FVcY' },
           { type: 'site', label: 'Depot Boijmans', url: 'https://www.boijmans.nl/depot' },
-          { type: 'map', label: 'Карта Depot', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJO92km581xEcRVv_uxle7wow' },
+          { type: 'map', label: 'Карта Depot', q: 'Depot Boijmans Van Beuningen, Rotterdam', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJO92km581xEcRVv_uxle7wow' },
           { type: 'insta', label: 'Insta Depot', url: 'https://www.instagram.com/boijmans/' }
         ]
       },
@@ -201,8 +201,8 @@ const DAYS_DATA = [
         why: 'Markthal — гигантская жилая арка с гастрорынком под самым большим в мире потолочным панно «Рог изобилия» (идеально для обеда!). Через дорогу — жёлтые Кубические дома, поставленные на угол под 45°.',
         links: [
           { type: 'site', label: 'Кубические дома', url: 'https://kubuswoning.nl/' },
-          { type: 'map', label: 'Карта: Markthal', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJf27if1wzxEcRw_fCZOEpock' },
-          { type: 'map', label: 'Карта: Кубы', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJme9_VUMzxEcRvqXxlJ200FY' },
+          { type: 'map', label: 'Карта: Markthal', q: 'Markthal, Rotterdam', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJf27if1wzxEcRw_fCZOEpock' },
+          { type: 'map', label: 'Карта: Кубы', q: 'Kubuswoningen, Rotterdam', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJme9_VUMzxEcRvqXxlJ200FY' },
           { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/markthalrotterdam/' }
         ]
       },
@@ -218,7 +218,7 @@ const DAYS_DATA = [
         why: 'Рождественские рынки на площади Маркт и Simon Stevinplein работают до 3 января включительно (в субботу до 23:30)! Успеваем застать глинтвейн, бельгийские вафли и вечернюю подсветку.',
         links: [
           { type: 'site', label: 'Winter Glow', url: 'https://www.visitbruges.be/en/winter-glow/christmas-markets' },
-          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJDUIewdBQw0cR902DyFrzoho' },
+          { type: 'map', label: 'Карты', q: 'Markt, Brugge', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJDUIewdBQw0cR902DyFrzoho' },
           { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/visitbruges/' }
         ]
       }
@@ -242,9 +242,9 @@ const DAYS_DATA = [
         what: 'Классический утренний маршрут по историческому центру Брюгге до прибытия туристических автобусов.',
         why: 'Пройтись от рыночной площади Маркт с башней Белфорт к площади Бург, заглянуть на набережную Розенхудскай и в тихий Бегинаж (дворик с белыми домиками XIII века). Выезд около 9:00.',
         links: [
-          { type: 'map', label: 'Карта: Маркт', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ3X8JDNBQw0cRboJw-O2qc6o' },
-          { type: 'map', label: 'Карта: Бург', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJjSnBjM9Qw0cRFEWgrLOGujM' },
-          { type: 'map', label: 'Карта: Бегинаж', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJH7XA2txQw0cRK-buBeYdJl8' }
+          { type: 'map', label: 'Карта: Маркт', q: 'Markt, Brugge', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ3X8JDNBQw0cRboJw-O2qc6o' },
+          { type: 'map', label: 'Карта: Бург', q: 'Burg, Brugge', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJjSnBjM9Qw0cRFEWgrLOGujM' },
+          { type: 'map', label: 'Карта: Бегинаж', q: 'Begijnhof, Brugge', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJH7XA2txQw0cRK-buBeYdJl8' }
         ]
       },
       {
@@ -266,9 +266,9 @@ const DAYS_DATA = [
         ],
         links: [
           { type: 'site', label: 'Сайт Гента', url: 'http://www.gent.be/' },
-          { type: 'map', label: 'Карта: Гент', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJrUOUM-Fww0cRQFFNL6uZAAQ' },
+          { type: 'map', label: 'Карта: Гент', q: 'Graslei, Gent', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJrUOUM-Fww0cRQFFNL6uZAAQ' },
           { type: 'site', label: 'Сайт Ахена', url: 'http://www.aachen.de/' },
-          { type: 'map', label: 'Карта: Ахен', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJHRmKsHyZwEcRT0QOC64Oo2M' }
+          { type: 'map', label: 'Карта: Ахен', q: 'Aachener Dom, Aachen', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJHRmKsHyZwEcRT0QOC64Oo2M' }
         ]
       },
       {
@@ -283,7 +283,7 @@ const DAYS_DATA = [
         why: 'Настоящая мини-фабрика шоколада Lindt за стеклом, тропическая оранжерея с какао-деревьями и трёхметровый золотой шоколадный фонтан с вафлями. Работает до 18:00 — лучше быть к 15:30.',
         links: [
           { type: 'site', label: 'Сайт музея', url: 'https://www.schokoladenmuseum.de/en/' },
-          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJMQAB7LQlv0cRtfDva5AogLU' },
+          { type: 'map', label: 'Карты', q: 'Schokoladenmuseum, Köln', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJMQAB7LQlv0cRtfDva5AogLU' },
           { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/schokoladenmuseum_koeln/' }
         ]
       }
@@ -308,7 +308,7 @@ const DAYS_DATA = [
         why: 'Внутри поражают масштаб сводов, витражи (включая пиксельный витраж Герхарда Рихтера) и золотой ларец волхвов. Можно подняться на южную башню (533 ступени) за панорамой города (€12).',
         links: [
           { type: 'site', label: 'Сайт', url: 'https://www.koelner-dom.de/' },
-          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJLz2cNqUlv0cRxqnjljiR7Ck' },
+          { type: 'map', label: 'Карты', q: 'Kölner Dom, Köln', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJLz2cNqUlv0cRxqnjljiR7Ck' },
           { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/koelnerdom_official/' }
         ]
       },
@@ -323,7 +323,7 @@ const DAYS_DATA = [
         what: 'Знаменитый арочный мост через Рейн прямо за собором, увешанный сотнями тысяч замочков.',
         why: 'С противоположного берега (район Дойц) открывается самый классический открыточный ракурс на мост и шпили Кёльнского собора, особенно на закате.',
         links: [
-          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJBYVbfEhov0cR8QZkCAwSP6s' }
+          { type: 'map', label: 'Карты', q: 'Hohenzollernbrücke, Köln', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJBYVbfEhov0cR8QZkCAwSP6s' }
         ]
       },
       {
@@ -338,7 +338,7 @@ const DAYS_DATA = [
         why: 'Архитектурный шедевр: здание из серого кирпича встроено в руины готической церкви. Внутри — тишина, игра света и диалог средневековых икон и современного искусства (по понедельникам открыт с 12:00 до 17:00).',
         links: [
           { type: 'site', label: 'Сайт', url: 'http://www.kolumba.de/' },
-          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJlYtXVK4lv0cRNgWmALxVvkc' },
+          { type: 'map', label: 'Карты', q: 'Kolumba, Köln', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJlYtXVK4lv0cRNgWmALxVvkc' },
           { type: 'insta', label: 'Instagram', url: 'https://www.instagram.com/kolumbakoeln/' }
         ]
       },
@@ -353,8 +353,8 @@ const DAYS_DATA = [
         what: 'Два самых живых и нетуристических района Кёльна.',
         why: 'В Бельгийском квартале (вокруг Brüsseler Platz) — дизайнерские шоурумы, спешелти-кофейни и винные бары. В Эренфельде — бывшие фабрики, мощный стрит-арт, винтаж и ужин с кёльшем.',
         links: [
-          { type: 'map', label: 'Бельгийский квартал', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJdxtQNwQlv0cRfJAU0LGasGQ' },
-          { type: 'map', label: 'Эренфельд', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJK9SDMK46v0cRtjCXyHdW5nQ' }
+          { type: 'map', label: 'Бельгийский квартал', q: 'Brüsseler Platz, Köln', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJdxtQNwQlv0cRfJAU0LGasGQ' },
+          { type: 'map', label: 'Эренфельд', q: 'Ehrenfeld, Köln', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJK9SDMK46v0cRtjCXyHdW5nQ' }
         ]
       }
     ]
@@ -377,7 +377,7 @@ const DAYS_DATA = [
         what: 'Исторический центр вдоль набережной Рейна с разноцветными узкими домиками на площади Фишмаркт и старинными пивными (Brauhaus).',
         why: 'Спокойная финальная прогулка, покупка сувениров (одеколона 4711 или горчицы), бокал свежего кёльша на дорожку — и выезд в аэропорт.',
         links: [
-          { type: 'map', label: 'Карты', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJXyVykKUlv0cRcNctSvxgJwU' }
+          { type: 'map', label: 'Карты', q: 'Fischmarkt, Köln', url: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJXyVykKUlv0cRcNctSvxgJwU' }
         ]
       }
     ]
@@ -394,6 +394,13 @@ const LINK_TYPE_LABEL = { site: 'Web', map: 'Map', insta: 'IG' };
 // URL веб-приложения Google Apps Script (заканчивается на /exec).
 // Пусто — голоса хранятся только в браузере каждого участника.
 const VOTES_API = 'https://script.google.com/macros/s/AKfycbzLt38y3UK_ULDkQQkgEWEHqL8gAyeGDCIZHbheR0NEli9Uy6ERqq_QMhYPmehLJFtCkw/exec';
+
+// На iPhone и iPad ссылки «Карты» открывают Apple Карты, на остальных — Google Карты
+const IS_IOS =
+  typeof navigator !== 'undefined' &&
+  (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+const linkHref = (link) =>
+  link.type === 'map' && link.q && IS_IOS ? `https://maps.apple.com/?q=${encodeURIComponent(link.q)}` : link.url;
 
 const pad = (n) => String(n).padStart(2, '0');
 const normName = (s) => String(s || '').trim().toLowerCase();
@@ -1100,7 +1107,7 @@ export default function App() {
                           {loc.links.map((link, idx) => (
                             <li key={idx}>
                               <a
-                                href={link.url}
+                                href={linkHref(link)}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="group/link inline-flex items-center gap-1 text-[13px] text-neutral-900"
