@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { ArrowUpRight, Copy, Check, X } from 'lucide-react';
+import { ArrowUpRight, Copy, Check, X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 // Данные маршрута по дням (без блока чек-листа брони)
 const DAYS_DATA = [
@@ -173,7 +173,10 @@ const DAYS_DATA = [
         city: 'Вассенар / Роттердам',
         optional: false,
         timeHint: 'Утро / День',
-        image: ['images/voorlinden.jpg', 'images/depot.jpg'],
+        image: [
+          { src: 'images/voorlinden.jpg', label: 'Voorlinden' },
+          { src: 'images/depot.jpg', label: 'Depot Boijmans' }
+        ],
         what: 'Два главных архитектурно-художественных хита Голландии по пути на юг: павильон в дюнах Voorlinden (бассейн Леандро Эрлиха) или зеркальная чаша фондохранилища Depot Boijmans в Роттердаме.',
         why: 'Оба места невероятно фотогеничны. Если едем сразу в центр Роттердама — удобнее Depot с зеркальным атриумом, парящими лестницами и смотровой на крыше.',
         links: [
@@ -191,7 +194,10 @@ const DAYS_DATA = [
         city: 'Роттердам',
         optional: false,
         timeHint: 'Обед',
-        image: ['images/markthal.jpg', 'images/cubes.jpg'],
+        image: [
+          { src: 'images/markthal.jpg', label: 'Markthal' },
+          { src: 'images/cubes.jpg', label: 'Кубические дома' }
+        ],
         what: 'Два соседствующих архитектурных символа ультрасовременного Роттердама.',
         why: 'Markthal — гигантская жилая арка с гастрорынком под самым большим в мире потолочным панно «Рог изобилия» (идеально для обеда!). Через дорогу — жёлтые Кубические дома, поставленные на угол под 45°.',
         links: [
@@ -208,7 +214,7 @@ const DAYS_DATA = [
         city: 'Брюгге',
         optional: false,
         timeHint: 'Вечер (до 23:30)',
-        image: '',
+        image: 'images/bruges-market.jpg',
         what: 'Средневековый фламандский город-сказка с каналами, пряничными домиками и праздничной иллюминацией.',
         why: 'Рождественские рынки на площади Маркт и Simon Stevinplein работают до 3 января включительно (в субботу до 23:30)! Успеваем застать глинтвейн, бельгийские вафли и вечернюю подсветку.',
         links: [
@@ -233,7 +239,7 @@ const DAYS_DATA = [
         city: 'Брюгге',
         optional: false,
         timeHint: 'Выезд ~09:00',
-        image: '',
+        image: 'images/bruges-morning.jpg',
         what: 'Классический утренний маршрут по историческому центру Брюгге до прибытия туристических автобусов.',
         why: 'Пройтись от рыночной площади Маркт с башней Белфорт к площади Бург, заглянуть на набережную Розенхудскай и в тихий Бегинаж (дворик с белыми домиками XIII века). Выезд около 9:00.',
         links: [
@@ -249,7 +255,10 @@ const DAYS_DATA = [
         city: 'Гент / Ахен',
         optional: true,
         timeHint: 'Если выедем раньше',
-        image: '',
+        image: [
+          { src: 'images/gent.jpg', label: 'Гент' },
+          { src: 'images/aachen.jpg', label: 'Ахен' }
+        ],
         what: 'Короткая остановка на кофе и прогулку (если выедем из Брюгге раньше 9:00 и ненадолго).',
         why: 'В Генте (40 мин от Брюгге) — набережная Граслей и графский замок в центре; в Ахене (на границе с Германией) — древний собор Карла Великого и знаменитые пряники Aachener Printen.',
         links: [
@@ -266,7 +275,7 @@ const DAYS_DATA = [
         city: 'Кёльн',
         optional: false,
         timeHint: 'К 15:30 (до 18:00)',
-        image: '',
+        image: 'images/chocolate.jpg',
         what: 'Интерактивный музей на полуострове на Рейне, построенный в форме корабля.',
         why: 'Настоящая мини-фабрика шоколада Lindt за стеклом, тропическая оранжерея с какао-деревьями и трёхметровый золотой шоколадный фонтан с вафлями. Работает до 18:00 — лучше быть к 15:30.',
         links: [
@@ -291,7 +300,7 @@ const DAYS_DATA = [
         city: 'Кёльн',
         optional: false,
         timeHint: 'Утро (€12)',
-        image: '',
+        image: 'images/dom.jpg',
         what: 'Грандиозный готический собор высотой 157 метров, который строили больше 600 лет.',
         why: 'Внутри поражают масштаб сводов, витражи (включая пиксельный витраж Герхарда Рихтера) и золотой ларец волхвов. Можно подняться на южную башню (533 ступени) за панорамой города (€12).',
         links: [
@@ -307,7 +316,7 @@ const DAYS_DATA = [
         city: 'Кёльн',
         optional: false,
         timeHint: 'Днём / Закат',
-        image: '',
+        image: 'images/hohenzollern.jpg',
         what: 'Знаменитый арочный мост через Рейн прямо за собором, увешанный сотнями тысяч замочков.',
         why: 'С противоположного берега (район Дойц) открывается самый классический открыточный ракурс на мост и шпили Кёльнского собора, особенно на закате.',
         links: [
@@ -321,7 +330,7 @@ const DAYS_DATA = [
         city: 'Кёльн',
         optional: false,
         timeHint: '12:00 – 17:00',
-        image: '',
+        image: 'images/kolumba.jpg',
         what: 'Художественный музей архиепархии Кёльна, спроектированный швейцарским архитектором Петером Цумтором.',
         why: 'Архитектурный шедевр: здание из серого кирпича встроено в руины готической церкви. Внутри — тишина, игра света и диалог средневековых икон и современного искусства (по понедельникам открыт с 12:00 до 17:00).',
         links: [
@@ -337,7 +346,7 @@ const DAYS_DATA = [
         city: 'Кёльн',
         optional: false,
         timeHint: 'Вечер',
-        image: '',
+        image: 'images/belgisches.jpg',
         what: 'Два самых живых и нетуристических района Кёльна.',
         why: 'В Бельгийском квартале (вокруг Brüsseler Platz) — дизайнерские шоурумы, спешелти-кофейни и винные бары. В Эренфельде — бывшие фабрики, мощный стрит-арт, винтаж и ужин с кёльшем.',
         links: [
@@ -361,7 +370,7 @@ const DAYS_DATA = [
         city: 'Кёльн',
         optional: false,
         timeHint: 'До вылета',
-        image: '',
+        image: 'images/altstadt.jpg',
         what: 'Исторический центр вдоль набережной Рейна с разноцветными узкими домиками на площади Фишмаркт и старинными пивными (Brauhaus).',
         why: 'Спокойная финальная прогулка, покупка сувениров (одеколона 4711 или горчицы), бокал свежего кёльша на дорожку — и выезд в аэропорт.',
         links: [
@@ -413,35 +422,125 @@ function Label({ children, className = '' }) {
   );
 }
 
-// Изображение без скруглений, оживает при наведении.
-// src — путь к фото, массив из двух фото (показываются рядом) или пусто.
+// Фото карточки. image — путь к фото, пусто (плашка с городом)
+// или массив { src, label } — тогда это галерея, которую листают свайпом или стрелками.
 function LocationImage({ src, alt, city, order }) {
-  const sources = (Array.isArray(src) ? src : [src]).filter(Boolean);
+  const slides = (Array.isArray(src) ? src : [src])
+    .map((item) => (typeof item === 'string' ? { src: item, label: '' } : item))
+    .filter((item) => item && item.src);
   const [failed, setFailed] = useState({});
-  const visible = sources.filter((s) => !failed[s]);
+  const [index, setIndex] = useState(0);
+  const trackRef = useRef(null);
+  const visible = slides.filter((item) => !failed[item.src]);
+  const isGallery = visible.length > 1;
 
-  return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-200">
-      {visible.length > 0 ? (
-        <div className={`grid h-full w-full gap-px ${visible.length > 1 ? 'grid-cols-2' : ''}`}>
-          {visible.map((s) => (
-            <img
-              key={s}
-              src={s}
-              alt={alt}
-              loading="lazy"
-              onError={() => setFailed((prev) => ({ ...prev, [s]: true }))}
-              className="h-full w-full object-cover grayscale-[35%] transition duration-700 ease-out group-hover:scale-[1.03] group-hover:grayscale-0"
-            />
-          ))}
-        </div>
-      ) : (
+  const goTo = (i) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const next = Math.max(0, Math.min(visible.length - 1, i));
+    track.scrollTo({ left: next * track.clientWidth, behavior: 'smooth' });
+  };
+
+  const onScroll = () => {
+    const track = trackRef.current;
+    if (track && track.clientWidth) setIndex(Math.round(track.scrollLeft / track.clientWidth));
+  };
+
+  const onKeyDown = (e) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goTo(index + 1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goTo(index - 1);
+    }
+  };
+
+  if (visible.length === 0) {
+    return (
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-200">
         <div className="flex h-full w-full flex-col justify-between bg-[#E6E4DE] p-5 transition-colors duration-500 group-hover:bg-[#DEDBD3]">
           <Label>{pad(order)}</Label>
           <span className="text-4xl leading-none font-light tracking-[-0.03em] text-neutral-900 sm:text-5xl">
             {city}
           </span>
         </div>
+      </div>
+    );
+  }
+
+  const arrowClass =
+    'absolute top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center bg-[#F2F1ED]/90 text-neutral-900 backdrop-blur-sm transition hover:bg-[#F2F1ED] disabled:pointer-events-none disabled:opacity-0 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100';
+
+  return (
+    <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-200">
+      <div
+        ref={trackRef}
+        onScroll={isGallery ? onScroll : undefined}
+        onKeyDown={isGallery ? onKeyDown : undefined}
+        tabIndex={isGallery ? 0 : undefined}
+        aria-roledescription={isGallery ? 'галерея' : undefined}
+        aria-label={isGallery ? `${alt}: ${visible.map((v) => v.label).join(', ')}` : undefined}
+        className="no-scrollbar flex h-full w-full snap-x snap-mandatory overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-inset"
+      >
+        {visible.map((item, i) => (
+          <div key={item.src} className="relative h-full w-full shrink-0 snap-start overflow-hidden">
+            <img
+              src={item.src}
+              alt={item.label ? `${alt} — ${item.label}` : alt}
+              loading={i === 0 ? 'lazy' : 'eager'}
+              draggable={false}
+              onError={() => setFailed((prev) => ({ ...prev, [item.src]: true }))}
+              className="h-full w-full object-cover grayscale-[35%] transition duration-700 ease-out group-hover:scale-[1.03] group-hover:grayscale-0"
+            />
+          </div>
+        ))}
+      </div>
+
+      {isGallery && (
+        <>
+          <button
+            type="button"
+            onClick={() => goTo(index - 1)}
+            disabled={index === 0}
+            aria-label="Предыдущее фото"
+            className={`${arrowClass} left-3`}
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => goTo(index + 1)}
+            disabled={index >= visible.length - 1}
+            aria-label="Следующее фото"
+            className={`${arrowClass} right-3`}
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+
+          {/* Подпись текущего фото и переключатели */}
+          <div className="pointer-events-none absolute right-3 bottom-3 left-3 flex items-end justify-between gap-3">
+            <span className="bg-[#F2F1ED]/90 px-2.5 py-1.5 font-mono-ui text-[11px] uppercase tracking-[0.08em] text-neutral-900 backdrop-blur-sm">
+              {visible[index]?.label}
+              <span className="ml-2 text-neutral-500">
+                {index + 1}/{visible.length}
+              </span>
+            </span>
+            <div className="pointer-events-auto flex gap-1.5">
+              {visible.map((item, i) => (
+                <button
+                  key={item.src}
+                  type="button"
+                  onClick={() => goTo(i)}
+                  aria-label={`Показать: ${item.label || i + 1}`}
+                  className="flex h-6 w-6 items-center justify-center"
+                >
+                  <span className={`block h-1.5 w-1.5 transition-colors ${i === index ? 'bg-white' : 'bg-white/45'}`} />
+                </button>
+              ))}
+            </div>
+          </div>
+        </>
       )}
     </div>
   );
