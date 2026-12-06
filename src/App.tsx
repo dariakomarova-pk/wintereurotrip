@@ -934,7 +934,7 @@ export default function App() {
               onClick={() => setIsSummaryOpen(true)}
               className="font-mono-ui text-[11px] uppercase tracking-[0.08em] text-neutral-900 underline-offset-4 hover:underline"
             >
-              Мой выбор ({pad(stats.votedLocations)})
+              Мои голоса ({pad(stats.votedLocations)})
             </button>
           </div>
         </div>
@@ -1130,7 +1130,7 @@ export default function App() {
 
                         {/* Реакции */}
                         <div className="min-h-6 flex-1" />
-                        <div className="grid grid-cols-2 border border-neutral-900/15">
+                        <div className="grid grid-cols-2 border border-neutral-900/25">
                           {REACTION_TYPES.map((r, i) => {
                             const isActive = Boolean(vote[r.key]);
                             return (
@@ -1144,10 +1144,10 @@ export default function App() {
                                 } ${
                                   isActive
                                     ? 'bg-neutral-900 text-[#F2F1ED]'
-                                    : 'text-neutral-600 hover:bg-neutral-900/5 hover:text-neutral-900'
+                                    : 'bg-white/60 text-neutral-900 hover:bg-white'
                                 }`}
                               >
-                                <span className={isActive ? '' : 'grayscale'}>{r.emoji}</span>
+                                <span>{r.emoji}</span>
                                 <span className="truncate">{r.label}</span>
                                 {isShared && (votesByLocation[loc.id]?.[r.key] || []).length > 0 && (
                                   <span className="font-mono-ui opacity-60">{votesByLocation[loc.id][r.key].length}</span>
